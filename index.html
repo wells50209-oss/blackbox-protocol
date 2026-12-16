@@ -199,9 +199,59 @@ button:hover:not(:disabled){border-color:var(--ink)}button:focus-visible{outline
 .achtabs{margin:0 0 8px}.achtabs button{font-size:12.5px}
 .achh{margin:12px 0 4px;font-size:14px}.achl .achr{display:inline-block!important;width:auto!important;align-self:flex-start;vertical-align:1px;font-size:11px;margin-left:6px;padding:0 6px;border:1px solid currentColor;border-radius:8px;opacity:.75}.achl.sp li.on .am{color:#8e44ad}
 .gc.locked .gch{opacity:.55}.gc.locked img{filter:grayscale(1)}.lockt{font-weight:600;margin:6px 0 0}.newrole{border-left-color:#8e44ad}.unl{display:block;font-style:normal;font-size:11.5px;color:#8e44ad;margin-top:1px}
+/* 音效開關 */
+.fxsw{display:inline-flex;gap:2px;margin-left:4px}.fxsw button{padding:4px 7px;font-size:14px;line-height:1}.fxsw button[aria-pressed="false"]{opacity:.45}
+/* 特效層 */
+#fxl{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.fxf{position:absolute;transform:translate(-50%,-50%);font-weight:700;font-size:20px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.45);animation:fxUp 1.3s ease-out forwards}
+.fxf.gain{color:var(--gold)}.fxf.spend{color:var(--mu)}.fxf.info{color:var(--accent)}.fxf.hurt{color:var(--danger);font-size:28px}.fxf.block{color:var(--k1)}.fxf.heal{color:var(--k1)}
+@keyframes fxUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}30%{transform:translate(-50%,-70%) scale(1)}100%{opacity:0;transform:translate(-50%,-190%)}}
+.fxflash{position:absolute;inset:0;animation:fxFl .6s ease-out forwards}.fxflash.red{background:radial-gradient(ellipse at center,transparent 35%,rgba(220,40,40,.55))}.fxflash.mist{background:radial-gradient(ellipse at center,rgba(200,210,230,.35),rgba(200,210,230,.6))}
+@keyframes fxFl{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.fxshake{animation:fxSh .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes fxSh{10%,90%{transform:translate3d(-2px,0,0)}20%,80%{transform:translate3d(4px,0,0)}30%,50%,70%{transform:translate3d(-7px,2px,0)}40%,60%{transform:translate3d(7px,-2px,0)}}
+.fxcv{position:absolute;inset:0;width:100%;height:100%}
+.fxban{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(26px,7vw,46px);font-weight:700;letter-spacing:.12em;white-space:nowrap;animation:fxBan 1.6s ease-out forwards;}
+.fxban{background:color-mix(in srgb,var(--panel) 88%,transparent);padding:10px 28px;border-radius:8px;border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.35)}.fxban.gold{color:var(--gold);border-color:var(--gold)}.fxban.dark{color:var(--ink)}
+@keyframes fxBan{0%{opacity:0;transform:translate(-50%,-50%) scale(1.6);filter:blur(6px)}18%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:none}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%)}}
+/* 戰報逐條出現、按鈕按下回彈 */
+.rep .rules li,.rep .rgrid>div,.rep .rps>span{animation:fxIn .35s ease-out both}
+.rep .rules li:nth-child(2){animation-delay:.06s}.rep .rules li:nth-child(3){animation-delay:.12s}.rep .rules li:nth-child(4){animation-delay:.18s}.rep .rules li:nth-child(5){animation-delay:.24s}.rep .rules li:nth-child(n+6){animation-delay:.3s}
+@keyframes fxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+button:active:not(:disabled){transform:scale(.96)}
+.modal>.dialog{animation:fxPop .22s ease-out}@keyframes fxPop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fxf,.fxban,.rep .rules li,.rep .rgrid>div,.rep .rps>span,.modal>.dialog{animation-duration:.01s}}
+/* 視覺化規則 */
+.rv{display:grid;gap:14px}.rv section{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--panel)}.rv h3{margin:0 0 8px}
+.rvbar{display:flex;height:26px;border-radius:4px;overflow:hidden;gap:2px}.rvbar span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);min-width:4px}
+.rvleg{list-style:none;padding:0;margin:8px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px}.rvleg li{display:grid;grid-template-columns:12px auto 1fr;gap:2px 6px;align-items:center;font-size:13px}.rvleg i{width:12px;height:12px;border-radius:2px}.rvleg .num{justify-self:end;font-weight:600}.rvleg small{grid-column:2/4;font-size:11.5px}
+.rvflow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.rvflow li{position:relative;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--bg);display:flex;flex-direction:column;gap:3px}.rvflow li b{font-size:13.5px}.rvflow li small{font-size:11.5px;line-height:1.45}
+.rvflow li:not(:last-child)::after{content:"➜";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:13px}
+.rvtrack{list-style:none;padding:0;margin:10px 0 4px;display:flex;gap:4px}.rvtrack li{flex:1;text-align:center;border-radius:3px;background:var(--line);font-size:12px;padding:3px 0}.rvtrack li.kill{background:color-mix(in srgb,var(--danger) 35%,var(--line))}.rvtrack li.last{outline:2px solid #B07CE8;outline-offset:-2px}
+.rvk{display:inline-block;width:10px;height:10px;border-radius:2px;background:color-mix(in srgb,var(--danger) 35%,var(--line));margin-right:4px;vertical-align:-1px}
+.rvacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.rvacts div{border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--bg);display:grid;grid-template-columns:auto 1fr auto;gap:2px 6px;align-items:center}.rvacts .ic{font-size:20px;grid-row:span 2}.rvacts small{grid-column:2/4;font-size:11.5px}.rvpip{font-style:normal;color:var(--accent);font-size:10px;letter-spacing:1px}
+.rvfight{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}.rvfight .side{border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:4px}.rvfight .a{background:color-mix(in srgb,var(--danger) 14%,var(--bg))}.rvfight .d{background:color-mix(in srgb,var(--accent) 14%,var(--bg))}.rvfight .eq{font-size:12.5px}.rvfight .vs{align-self:center;font-weight:700;color:var(--mu)}
+.rvres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.rvres div{border-radius:6px;padding:7px 8px;display:flex;flex-direction:column;gap:2px;font-size:13px}.rvres .ok{border:1px solid var(--danger)}.rvres .no{border:1px solid var(--line)}.rvres small{font-size:11.5px}
+.rvhp{margin-top:8px;font-size:12.5px}.rvhp .hp{color:var(--danger);font-size:16px;letter-spacing:2px}
+.rvstars{display:grid;gap:5px}.rvstars div{display:grid;grid-template-columns:52px 1fr 44px;gap:8px;align-items:center}.rvstars b{color:var(--gold);font-size:13px}.rvstars .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.rvstars .bar i{display:block;height:100%;background:var(--gold)}.rvstars .num{text-align:right;font-weight:600;font-size:13px}
+.rvmoney{display:flex;flex-wrap:wrap;gap:6px}.rvmoney span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;background:var(--bg)}
+.rvroles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.rvroles div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.rvroles img{width:64px;height:96px;object-fit:cover;border-radius:4px}.rvroles b{font-size:12.5px}.rvroles small{font-size:11px}.rvroles .lk img{filter:grayscale(1) brightness(.5)}.rvroles .lk{opacity:.7}
+.rvmore{margin-top:4px}.rvmore summary{cursor:pointer;font-weight:600;padding:6px 0}
+@media (max-width:560px){.rvflow{grid-template-columns:1fr 1fr;gap:12px 18px}.rvflow li:nth-child(2)::after{content:"⤵";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}.rvfight{grid-template-columns:1fr}.rvfight .vs{justify-self:center}}
+.mode.daily{grid-column:1/-1;text-align:left;border:1px solid var(--gold);background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 10%,var(--panel)),var(--panel));padding:12px 14px;border-radius:6px;display:flex;flex-direction:column;gap:8px}
+.mode.daily .dh{display:flex;gap:12px;align-items:flex-start}.mode.daily .dthumb{width:56px;height:84px;object-fit:cover;border-radius:4px;flex:none}.mode.daily h2 small{font-weight:400;color:var(--mu);font-size:12px;margin-left:4px}.mode.daily p{margin:3px 0 0;font-size:13.5px}
+.mode.daily .dd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mode.daily .dd button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px}.mode.daily .dd small{font-size:11px;color:var(--mu)}.mode.daily .dd span{font-weight:700;color:var(--gold)}
+.dres{border:1px solid var(--gold);border-radius:6px;padding:10px 12px;margin-bottom:10px;background:color-mix(in srgb,var(--gold) 8%,var(--panel))}.dres p{margin:2px 0}.dres .big{font-size:15px}.dres .big b{font-size:22px;color:var(--gold)}.dres .nb{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#1a1a1a;font-size:12px;font-weight:700}.dres .opts{margin-top:6px}
+.intro .foot{gap:6px;flex-wrap:wrap}.intro .foot>span{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-left:auto}
+.modes{overflow-y:auto;align-content:start;padding-bottom:4px}
+.mode.daily .dd{width:100%;max-width:560px}.mode.daily>*{width:100%}
+.lbd{max-width:560px;width:100%}.lbnav{display:flex;justify-content:space-between;align-items:center;margin:6px 0}.lbt td small{display:block}.nick{width:9em;padding:5px 8px;font:inherit;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}.dres .lbp{font-weight:600}.mode.daily .dl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.shd{max-width:460px;width:100%}.shtxt{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:none;-webkit-user-select:text;user-select:text}.shbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.shbtns .btn{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);font-size:14px}.shmsg{margin-top:8px;font-weight:600}
+.alert.gang{background:color-mix(in srgb,var(--danger) 18%,var(--panel));border-color:var(--danger);color:var(--danger);font-weight:700;animation:gangP 1.2s ease-in-out infinite alternate}@keyframes gangP{from{box-shadow:0 0 0 0 transparent}to{box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 30%,transparent)}}
+.shld{color:var(--accent);font-weight:600}
 </style></head><body><div id="app"></div>
 <script>
-const K={"ROUNDS": 8, "COLLECT_STREAK_MAX": 99, "COLLECT_BAN": 2, "CHAIN_N": 99, "CHAIN_MAX_RES": 10, "CHAIN_BONUS": 2, "HUNT_COUNT_FROM": 3, "HUNT_HITS": 3, "ATK_LOSS": 4, "INCITE_USES": 0, "FORCE_USES": 0, "BOUNTY_COST": 2, "BOUNTY_POT": 4, "BOUNTY_REWARD": 2, "BOUNTY_USES": 3, "BOUNTY_ROUNDS": 3, "BOUNTY_AI_W": 6, "EXPLORER_P": 0.5, "PROPHET_LAST": 5, "BROKER_MAX": 3, "CAP_RPV": 5, "HUNTER_KILL_VP": 3.5, "DBL_MAX": 2, "DBL_EACH": 9, "SMUGGLER_MAX": 4, "SMUGGLE_VP": 1.8, "GOALS_PER_GAME": 6, "MERCH_N": 8, "TOUGH_N": 1, "AVENG_N": 1, "HONOR_PROM": 6, "AVENG_REGAIN": 4, "HERMIT_RES": 12, "HERMIT_THR": 1, "GAMB_SPENT": 4, "GAMB_HITS": 2, "MANIP_N": 2, "MANIP_TIP": 1, "KILL_VP": 3.5, "GUARD_BONUS": 1, "GUARD_STACK": true, "GUARD_DEF_W": 1.5, "CAP_DEF_FROM": 99, "CAP_BLEND": 0.5, "CAP_PROFILE": [4, 1, 1, 1.5, 1.5, 0.5], "CAP_GOAL": 18, "BOOST_HUNTER": 2, "BOOST_MAX": 2, "RES_PER_VP": 5, "MONEY_VP_CAP": 4, "PROM_ROUNDS": 1, "HUNTER_CHEAP_FROM": 5, "GUARD_PROG_VP": 0.5, "GUARD_PROG_CAP": 3, "DBL_PLAN_P": 0.12, "DEFEND_BONUS": 1, "INFO_VP": 0.3, "CRED_KEEP": 1, "BROKER_GAIN": 4, "INFO_VP_OBS": 0.2, "INFO_VP_EXPLORER": 0.3, "HUNTER_EARLY_BOOST": 2, "HUNTER_EARLY_UNTIL": 4, "HUNTER_HIT_RES": 0, "ATK_GAIN": 2, "ATK_FAIL_PEN": 0, "HP_MAX": 3, "ATK_BASE": 1, "DEF_BASE": 1, "ATK_STEAL": 1, "KILL_FROM": 3, "AI_LOWHP_DEF": 2.5, "AI_LEAD_W": 1, "AI_FOCUS": 1.2, "AI_START_RES_FROM": 3, "STRAT_X_MAX": 2, "STRAT_USES": 0, "ADV_INTEL": 2, "ADV_BOOST": 1, "GAMBLE_WIN": 2, "GAMBLE_LOSE": 0, "ALLIN_X": 3, "GAMBLE_X_MAX": 99, "HONOR_TRUST": 7, "CAP_BONUS": 1, "GUARD_COST": 2, "GUARD_PLUS": 2, "GUARD_VP": 1.5, "GUARD_VP_CAP": 4, "MERCH_FREE": 3, "TOUGH_ESC_RES": 6, "TOUGH_ESC_VP": 7, "SPEC_ROUNDS": [1, 5, 6], "SPEC_STEAL": 2, "HUNT_MOMENT_FROM": 5, "HUNT_MOMENT_PLUS": 2, "DEEP_USES": 3, "OBS_ELIM": 4, "CLUE_PRICE": [0, 0, 0, 1, 2, 3], "ACC_MAX": 2, "ACC_VP": 1.5, "OBS_ELIM_OBS": 6, "LRN_TAU": 0.6, "LRN_FOCUS": 1, "LRN_HIT": 1.2, "LRN_AVOID": 0.8, "LRN_REFUSE": 0.7, "LRN_A": 24, "HIDE_USES": 2, "AVENG_VP": 1},GL={"hunter": ["獵殺者", "淘汰 1 人，或成功命中（未被擋下，第3回合起計）3 次（第5回合起攻擊只花 1 AP）；每擊殺一人 3.5 VP。技能「獵殺時刻」（攻擊選單）：第 5 回合起整局一次，這次攻擊 +2（可以和備戰疊加）；發動的回合，全場都會收到「有人發動獵殺時刻」的通知"], "guard": ["守護者", "指定玩家活到最後；只有他被打中、而你那回合沒有使用「守護」才算失敗；被守護者沒被攻擊也算達成。技能「守護」（防禦選單，不耗 AP，每回合 1 次）：付 2 元，被守護者本回合防禦 +2；那回合對他的攻擊每擋下一次 +1.5 VP（最多 +6 VP，目標失敗也保留）"], "cap": ["資本家", "結束時錢 ≥18；錢換分不設上限（其他人最多換 4 分）。技能「大量資本」：每次賺錢額外 +1 元，「經濟蕭條」事件時賺錢量不降低"], "manip": ["操盤手", "你懸賞的目標，累計被其他玩家打中 2 次。技能「懸賞」（行動區，不耗 AP，整局 3 次）：付 2 元指定一名玩家，效力 3 回合（含本回合），可以同時懸賞不同的人；期間任何人打中他，就從賞金拿 +2 元（每份賞金 4 元，領完為止）。全場都看得到誰被懸賞，但不知道是誰發的"], "dbl": ["雙面人", "背叛口頭承諾，最多計 2 次，每次 +9 VP（不必存活；承諾持續1回合；背叛信用損失-1）"], "obs": ["觀察者", "持有 6 張 ≥3 星情報，或 4 張 ≥4 星情報；每張情報只算 0.2 VP。技能「細緻觀察」（觀察選單，1 AP，整局 3 次）：看到隨機一名玩家這回合的所有行動；能力「看人很準」：每次觀察排除 6 種身分（別人是 4 種）；能力「探勘」：每次探索有 50% 機率多 1 元"], "honor": ["守約商人", "簽下至少 6 份承諾（對方付你錢、你保證不攻擊），且全程沒有背叛過。技能「信任」：信用 ≥7 時你的承諾不能被拒絕；技能「行商」：整局前 3 次交易不耗 AP"], "avenge": ["復仇者", "被成功攻擊至少 1 次，並且活到最後。能力「以牙還牙」：成功打中曾攻擊過你的玩家時，額外拿回 4 元，並且每次 +1 VP（不論目標有沒有達成）"], "hermit": ["隱士", "全程從未攻擊，最終威脅 ≤1、錢 ≥12，且存活。技能「脫俗」（防禦選單，不耗 AP，整局 2 次）：秘密發動，本回合所有打你的攻擊都會失敗，看起來就像被你防住一樣，沒有人會知道你用了技能"], "gamble": ["賭徒", "累計備戰花費 ≥4 元，且成功命中至少 2 次。技能「賭博」（交易選單，不耗 AP，每回合 1 次）：押 X 元猜奇偶，猜中拿回 2X、猜錯全部沒收，可以全押；技能「孤注一擲」（最後一回合，不耗 AP，整局一次）：押上你的目標分，猜中 ×3、猜錯歸零；技能「投機取巧」：第 1、5、6 回合開始時，拿走隨機一名玩家 2 元。被動「賭徒性格」：錢換分數沒有 4 分上限"], "broker": ["情報販子", "能力型（持有就有基本分）。能力「賣情報」：每回合一次（不耗 AP）把一張情報賣給指定玩家，對方付 2 元，你得 4 元（整局 3 次）；技能「走私」（交易選單）：把 3 張情報換成 1.8 VP（整局 4 次）"], "strategist": ["顧問", "能力型（持有就有基本分）。技能「投資報告」：其他玩家可以付錢向你買服務（不耗 AP，每人每回合 1 次），錢都歸你：付 2 元得到一份 ★5（100% 正確）的身分線索；付 1 元本回合攻擊 +1；付 1 元本回合防禦 +1。你被淘汰後服務就停止"]},EV=["景氣繁榮：賺錢 +1", "情報洩漏：所有人獲得2張公共情報（兩張內容不會相同）", "市場波動：本回合起可淘汰玩家", "信任危機：背叛信用損失加重", "黑市：探索時額外獲得 1 張情報（仍只花 1 AP）", "經濟蕭條：賺錢收益降低", "全面恐慌：所有威脅 +1", "最終結算"],GV={"hunter": 6.75, "guard": 12, "cap": 8.75, "manip": 10.5, "obs": 6.75, "honor": 8.75, "avenge": 8, "hermit": 9.75, "gamble": 8, "broker": 6, "strategist": 5.5},ABIL=["strategist", "broker"];
+const K={"ROUNDS": 8, "COLLECT_STREAK_MAX": 99, "COLLECT_BAN": 2, "CHAIN_N": 99, "CHAIN_MAX_RES": 10, "CHAIN_BONUS": 2, "HUNT_COUNT_FROM": 3, "HUNT_HITS": 3, "ATK_LOSS": 4, "INCITE_USES": 0, "FORCE_USES": 0, "BOUNTY_COST": 2, "BOUNTY_POT": 4, "BOUNTY_REWARD": 2, "BOUNTY_USES": 3, "BOUNTY_ROUNDS": 3, "BOUNTY_AI_W": 6, "EXPLORER_P": 0.5, "PROPHET_LAST": 5, "BROKER_MAX": 3, "CAP_RPV": 5, "HUNTER_KILL_VP": 3.5, "DBL_MAX": 2, "DBL_EACH": 9.5, "SMUGGLER_MAX": 4, "SMUGGLE_VP": 1.8, "GOALS_PER_GAME": 6, "MERCH_N": 8, "TOUGH_N": 1, "AVENG_N": 1, "HONOR_PROM": 6, "AVENG_REGAIN": 4, "HERMIT_RES": 12, "HERMIT_THR": 1, "GAMB_SPENT": 4, "GAMB_HITS": 2, "MANIP_N": 2, "MANIP_TIP": 1, "KILL_VP": 3.5, "GUARD_BONUS": 1, "GUARD_STACK": true, "GUARD_DEF_W": 1.5, "CAP_DEF_FROM": 99, "CAP_BLEND": 0.5, "CAP_PROFILE": [4, 1, 1, 1.5, 1.5, 0.5], "CAP_GOAL": 18, "BOOST_HUNTER": 2, "BOOST_MAX": 2, "RES_PER_VP": 5, "MONEY_VP_CAP": 4, "PROM_ROUNDS": 1, "HUNTER_CHEAP_FROM": 5, "GUARD_PROG_VP": 0.5, "GUARD_PROG_CAP": 3, "DBL_PLAN_P": 0.12, "DEFEND_BONUS": 1, "DEF_KEEP": 2, "INFO_VP": 0.3, "CRED_KEEP": 1, "BROKER_GAIN": 4, "INFO_VP_OBS": 0.2, "INFO_VP_EXPLORER": 0.3, "HUNTER_EARLY_BOOST": 2, "HUNTER_EARLY_UNTIL": 4, "HUNTER_HIT_RES": 0, "ATK_GAIN": 2, "ATK_FAIL_PEN": 1, "HP_MAX": 3, "ATK_BASE": 1, "DEF_BASE": 1, "ATK_STEAL": 1, "KILL_FROM": 3, "AI_LOWHP_DEF": 2.5, "AI_LEAD_W": 1, "AI_FOCUS": 1.2, "AI_START_RES_FROM": 3, "STRAT_X_MAX": 2, "STRAT_USES": 0, "ADV_INTEL": 2, "ADV_BOOST": 1, "GAMBLE_WIN": 2, "GAMBLE_LOSE": 0, "ALLIN_X": 3, "GAMBLE_X_MAX": 99, "HONOR_TRUST": 8, "ATK_MAX_ROUND": 2, "ATK_MAX_HUNTER": 3, "CAP_BONUS": 1, "GUARD_COST": 2, "GUARD_PLUS": 2, "GUARD_VP": 1.5, "GUARD_VP_CAP": 4, "MERCH_FREE": 3, "TOUGH_ESC_RES": 6, "TOUGH_ESC_VP": 7, "SPEC_ROUNDS": [1, 5, 6], "SPEC_STEAL": 2, "HUNT_MOMENT_FROM": 5, "HUNT_MOMENT_PLUS": 2, "DEEP_USES": 3, "OBS_ELIM": 4, "CLUE_PRICE": [0, 0, 0, 1, 2, 3], "ACC_MAX": 2, "ACC_VP": 1.5, "OBS_ELIM_OBS": 6, "LRN_TAU": 0.6, "LRN_FOCUS": 1, "LRN_HIT": 1.2, "LRN_AVOID": 0.8, "LRN_REFUSE": 0.7, "LRN_A": 24, "HIDE_USES": 2, "AVENG_VP": 2, "AVENG_ATK": 1, "RAGE_VP": 1, "RAGE_CAP": 3},GL={"hunter": ["獵殺者", "淘汰 1 人，或成功命中（未被擋下，第3回合起計）3 次（第5回合起攻擊只花 1 AP；每回合最多可攻擊 3 次，別人只有 2 次）；每擊殺一人 3.5 VP。技能「獵殺時刻」（攻擊選單）：第 5 回合起整局一次，這次攻擊 +2（可以和備戰疊加）。秘密發動，不會通知其他人"], "guard": ["守護者", "指定玩家活到最後；只有他被打中、而你那回合沒有使用「守護」才算失敗；被守護者沒被攻擊也算達成。技能「守護」（防禦選單，不耗 AP，每回合 1 次）：付 2 元，被守護者本回合防禦 +2；那回合對他的攻擊每擋下一次 +1.5 VP（最多 +6 VP，目標失敗也保留）"], "cap": ["資本家", "結束時錢 ≥18；錢換分不設上限（其他人最多換 4 分）。技能「大量資本」：每次賺錢額外 +1 元，「經濟蕭條」事件時賺錢量不降低"], "manip": ["操盤手", "你懸賞的目標，累計被其他玩家打中 2 次。技能「懸賞」（行動區，不耗 AP，整局 3 次）：付 2 元指定一名玩家，效力 3 回合（含本回合），可以同時懸賞不同的人；期間任何人打中他，就從賞金拿 +2 元（每份賞金 4 元，領完為止）。全場都看得到誰被懸賞，但不知道是誰發的"], "dbl": ["雙面人", "背叛口頭承諾，最多計 2 次，每次 +9.5 VP（不必存活；承諾持續1回合；背叛信用損失-1）"], "obs": ["觀察者", "持有 6 張 ≥3 星情報，或 4 張 ≥4 星情報；每張情報只算 0.2 VP。技能「細緻觀察」（觀察選單，1 AP，整局 3 次）：看到隨機一名玩家這回合的所有行動；能力「看人很準」：每次觀察排除 6 種身分（別人是 4 種）；能力「探勘」：每次探索有 50% 機率多 1 元"], "honor": ["守約商人", "簽下至少 6 份承諾（對方付你錢、你保證不攻擊），且全程沒有背叛過。技能「信譽」：每次守約信用 +2（別人只有 +1），更快達到「信用 ≥8 承諾不能被拒絕」（這條規則所有人都適用）；技能「行商」：整局前 3 次交易不耗 AP"], "avenge": ["復仇者", "能力型（持有就有基本分）。能力「記仇」：每被攻擊一次（被擋下也算）+1 VP，最多 +3；能力「以牙還牙」：攻擊曾攻擊過你的玩家時攻擊 +1，打中額外拿回 4 元並 +2 VP"], "hermit": ["隱士", "全程從未攻擊，最終威脅 ≤1、錢 ≥12，且存活。技能「脫俗」（防禦選單，不耗 AP，整局 2 次）：秘密發動，本回合所有打你的攻擊都會失敗，看起來就像被你防住一樣，沒有人會知道你用了技能"], "gamble": ["賭徒", "累計備戰花費 ≥4 元，且成功命中至少 2 次。技能「賭博」（交易選單，不耗 AP，每回合 1 次）：押 X 元猜奇偶，猜中拿回 2X、猜錯全部沒收，可以全押；技能「孤注一擲」（最後一回合，不耗 AP，整局一次）：押上你的目標分，猜中 ×3、猜錯歸零；技能「投機取巧」：第 1、5、6 回合開始時，拿走隨機一名玩家 2 元。被動「賭徒性格」：錢換分數沒有 4 分上限"], "broker": ["情報販子", "能力型（持有就有基本分）。能力「賣情報」：每回合一次（不耗 AP）把一張情報賣給指定玩家，對方付 2 元，你得 4 元（整局 3 次）；技能「走私」（交易選單）：把 3 張情報換成 1.8 VP（整局 4 次）"], "strategist": ["顧問", "能力型（持有就有基本分）。技能「投資報告」：其他玩家可以付錢向你買服務（不耗 AP，每人每回合 1 次），錢都歸你：付 2 元得到一份 ★5（100% 正確）的身分線索；付 1 元本回合攻擊 +1；付 1 元本回合防禦 +1。你被淘汰後服務就停止"]},EV=["景氣繁榮：賺錢 +1", "情報洩漏：所有人獲得2張公共情報（兩張內容不會相同）", "市場波動：本回合起可淘汰玩家", "信任危機：背叛信用損失加重", "黑市：探索時額外獲得 1 張情報（仍只花 1 AP）", "經濟蕭條：賺錢收益降低", "全面恐慌：所有威脅 +1", "最終結算"],GV={"hunter": 8.25, "guard": 12.25, "cap": 9.25, "manip": 12, "obs": 7.75, "honor": 9.5, "avenge": 5.75, "hermit": 9.75, "gamble": 9, "broker": 6.5, "strategist": 5.75},ABIL=["strategist", "broker", "avenge"];
 const AC=['賺錢','探索','觀察','交易','防禦','攻擊'],CO=[1,1,1,1,1,2],NM=['你','A','B','C','D','E'],SY=['人類','保守','激進','操盤','資本','均衡'];
 const W={保守:[1.6,1,.8,2.2,.9,1],激進:[3.5,1,.5,1,1.5,2.5],操盤:[2.2,2,1,3,1,.9],資本:[1.8,1.2,1.2,1.5,1,1.2],均衡:[2,1.5,1,1.5,1,1]};
 const R=Math.random,rnd=a=>a[Math.floor(R()*a.length)],cl=(v,a,b)=>Math.max(a,Math.min(b,v)),star=n=>'★'.repeat(n)+'☆'.repeat(5-n),sum=a=>a.reduce((x,y)=>x+y,0);
@@ -218,15 +268,15 @@ const ROLE_WHY={gamble:'嚐過勝利，才敢豪賭',manip:'見過血，才懂�
 const roleOpen=k=>!!(window.ALL_ROLES||BASE_ROLES.includes(k)||(SAVE.ach||{})[ROLE_UNLOCK[k]]||(SAVE.achS||{})[ROLE_UNLOCK[k]]);
 const openRoles=()=>Object.keys(GL).filter(roleOpen);
 const GV0=Object.assign({},GV);
-const GVB={"hunter":8,"guard":12,"cap":8,"obs":6.75,"avenge":8.5,"hermit":9};  // 只有 6 個基礎角色時的目標分（角色越多，越接近一般的 GV）
-function poolGV(){if(K.NOPOOL)return;const n=openRoles().length,w=Math.max(0,Math.min(1,(Object.keys(GL).length-n)/6));
+const GVB={"hunter":8.75,"guard":11.5,"cap":7.75,"obs":7,"avenge":5.5,"hermit":8.5};  // 只有 6 個基礎角色時的目標分（角色越多，越接近一般的 GV）
+function poolGV(){if(K.NOPOOL)return;try{if(UI.mode=='每日'){Object.assign(GV,GV0);return}}catch(e){}const n=openRoles().length,w=Math.max(0,Math.min(1,(Object.keys(GL).length-n)/6));
  Object.keys(GV0).forEach(k=>{GV[k]=k in GVB?Math.round((GV0[k]+w*(GVB[k]-GV0[k]))*4)/4:GV0[k]})}
 const lockTxt=k=>`🔒 取得成就「${ACHN[ROLE_UNLOCK[k]]}」後解鎖（${(ACH.find(a=>a.k==ROLE_UNLOCK[k])||{}).d}）`;
-function init(pick){poolGV();const keys=shuffle(openRoles());
- const gk=pick?[pick].concat(keys.filter(k=>k!=pick).slice(0,K.GOALS_PER_GAME-1)):keys.slice(0,K.GOALS_PER_GAME);   // 選擇模式：玩家指定，AI 從其他已解鎖的角色抽 5 種
+function init(pick){poolGV();const keys=shuffle(openRoles());const DY=(()=>{try{return UI.mode=='每日'&&UI.daily}catch(e){return null}})();
+ const gk=DY?DY.gk.slice():pick?[pick].concat(keys.filter(k=>k!=pick).slice(0,K.GOALS_PER_GAME-1)):keys.slice(0,K.GOALS_PER_GAME);   // 選擇模式：玩家指定，AI 從其他已解鎖的角色抽 5 種
  G={r:1,P:NM.map((n,i)=>newP(i,n,SY[i],gk[i])),log:[],intel:[],atks:[],tips:[],prom:new Map(),offers:[],ioffers:[],plans:{},pend:null,phase:'act',warn:false};
- G.P.forEach(p=>{if(p.goal=='guard')p.tgt=rnd(G.P.filter(q=>q.i!=p.i)).i});G.evs=rollEvents();startRound()}
-const GS={hunter:'淘汰 1 人，或成功命中 3 次',guard:'保護你指定的玩家活到最後',cap:'結束時錢 ≥18',manip:'懸賞的目標累計被別人打中 2 次；技能：懸賞（可同時懸賞多人）',strategist:'能力：別人付錢向你買「投資報告」（★5 身分線索、攻擊 +1、防禦 +1），錢都歸你',dbl:'背叛承諾，每次背叛都加分（最多 2 次）',obs:'收集高星級情報（6 張 ≥3 星，或 4 張 ≥4 星）；探索可能多 1 元',honor:'簽 6 份承諾，而且從不背叛；前 3 次交易不耗 AP',avenge:'被打中至少 1 次，並活到最後；打中仇人 +4 元、+1 VP',hermit:'不攻擊、威脅 ≤1、錢 ≥12，活到最後；技能：脫俗（該回合打你的攻擊必定失敗，2 次）',gamble:'備戰花 ≥4 元並命中 2 次；技能：賭博（全拿或全輸）、孤注一擲（×3）、投機取巧；錢換分數沒有上限',broker:'能力：賣情報換錢、3 張情報走私換 VP'};
+ G.P.forEach(p=>{if(p.goal=='guard')p.tgt=DY&&DY.gt!=null?DY.gt:rnd(G.P.filter(q=>q.i!=p.i)).i});G.evs=DY?DY.evs.map(e=>e.slice()):rollEvents();startRound()}
+const GS={hunter:'淘汰 1 人，或成功命中 3 次',guard:'保護你指定的玩家活到最後',cap:'結束時錢 ≥18',manip:'懸賞的目標累計被別人打中 2 次；技能：懸賞（可同時懸賞多人）',strategist:'能力：別人付錢向你買「投資報告」（★5 身分線索、攻擊 +1、防禦 +1），錢都歸你',dbl:'背叛承諾，每次背叛都加分（最多 2 次）',obs:'收集高星級情報（6 張 ≥3 星，或 4 張 ≥4 星）；探索可能多 1 元',honor:'簽 6 份承諾，而且從不背叛；前 3 次交易不耗 AP',avenge:'能力：被攻擊就記仇加分；打仇人攻擊 +1，打中 +4 元、+2 VP',hermit:'不攻擊、威脅 ≤1、錢 ≥12，活到最後；技能：脫俗（該回合打你的攻擊必定失敗，2 次）',gamble:'備戰花 ≥4 元並命中 2 次；技能：賭博（全拿或全輸）、孤注一擲（×3）、投機取巧；錢換分數沒有上限',broker:'能力：賣情報換錢、3 張情報走私換 VP'};
 const gShort=k=>`${GS[k]}　→ ${k=='dbl'?`每次 +${K.DBL_EACH} VP`:ABIL.includes(k)?`持有就得 ${GV[k]} VP`:`達成 +${GV[k]} VP`}`;
 const HEARTS=p=>'♥\uFE0E'.repeat(Math.max(0,p.hp))+(p.hp<K.HP_MAX?'<span class="e">'+'♥\uFE0E'.repeat(K.HP_MAX-Math.max(0,p.hp))+'</span>':'');   // 空的生命用淡色愛心
 const RV=p=>{const v=Math.round((p.res+p.frac)*10)/10;return Number.isInteger(v)?String(v):v.toFixed(1)};   // 顯示用錢（含小數）
@@ -373,7 +423,8 @@ const merchFree=p=>p.goal=='honor'&&p.mfree<K.MERCH_FREE;
 const escReady=p=>p.goal=='tough'&&p.alive&&p.escR&&!p.escU&&G.r>p.escR;
 const huntOK=p=>p.goal=='hunter'&&!p.hmU&&G.r>=K.HUNT_MOMENT_FROM;
 const deepOK=p=>p.goal=='obs'&&p.deep<K.DEEP_USES;
-const trust=p=>p.goal=='honor'&&p.cred>=K.HONOR_TRUST;
+const atkMax=p=>p.goal=='hunter'?K.ATK_MAX_HUNTER:K.ATK_MAX_ROUND;const trust=p=>p.cred>=K.HONOR_TRUST;   // 任何人信用夠高，承諾都不能被拒絕（不會暴露身分）
+const credUp=p=>K.CRED_KEEP*(p.goal=='honor'?2:1);
 function scheme(p,q,x,isAtk){x=Math.max(0,Math.min(x,Math.floor(q.res),K.STRAT_X_MAX));q.res-=x;if(isAtk)p.sba=x;else p.sbd=x;p.suses++;p.sround=1;
  if(q.i==0)say(`🧠 ${p.n} 對你發動「謀略」：你付出 ${x} 元`);return x}
 function gamble(p,x,guess){x=Math.max(0,Math.min(x,Math.floor(p.res),K.GAMBLE_X_MAX));const n=1+Math.floor(R()*10),back=guess==n%2?Math.floor(x*K.GAMBLE_WIN):Math.floor(x*K.GAMBLE_LOSE);
@@ -414,7 +465,7 @@ function plan(p){let w0=W[p.sty].slice();const g=p.goal;
  let ap=p.ap,out=[],cc=p.cc,ban=p.ban;
  while(ap>0){const w=w0.slice();if(ban>0)w[0]=0;if(evOn('dark'))w[2]=0;if(ap<cost(p,5))w[5]=0;if(G.r==1)w[5]*=.5;let a=wch(w),t=null;
   if(a==2||a==3||a==5){const c=al().filter(q=>q!==p&&!(a==5&&g=='guard'&&q.i==p.tgt)&&!(a==5&&G.tut&&G.r<K.KILL_FROM&&q.i==0));
-   if(!c.length)a=0;else{const ws=c.map(q=>a==5?1+q.res*.6+q.thr*.4+(p.gr[q.i]||0)*(g=='avenge'?6:3)+(G.warn&&q.res>=12?4:0)+(G.r>=K.KILL_FROM?(K.HP_MAX-q.hp)*1.5+(q.hp==1&&g=='hunter'?4:0):0)+aiTargetBonus(p,q)+(btyOn(q)&&btyOf(q).by!=p.i&&btyOf(q).pot>0?K.BOUNTY_AI_W:0)*1:1+q.cred*.3);if(a==5)c.forEach((q,k)=>{ws[k]*=aiRead(p,q)});
+   if(!c.length)a=0;else{const ws=c.map(q=>a==5?1+q.res*.6+q.thr*.4+(p.gr[q.i]||0)*(g=='avenge'?6:3)+(G.warn&&q.res>=12?4:0)+(G.r>=K.KILL_FROM?(K.HP_MAX-q.hp)*1.5+(q.hp==1&&g=='hunter'?4:0):0)+aiTargetBonus(p,q)+(btyOn(q)&&btyOf(q).by!=p.i&&btyOf(q).pot>0?K.BOUNTY_AI_W:0)*1:1+q.cred*.3);if(a==5)c.forEach((q,k)=>{ws[k]*=aiRead(p,q)/(1+.6*(q.def||0))});
     t=c[wch(ws)].i;if(g=='dbl'&&a==5){const pv=out.find(x=>x[0]==3&&x[1]!=null&&G.P[x[1]].alive&&!(G.tut&&G.r<K.KILL_FROM&&x[1]==0));if(pv)t=pv[1]}}}
   if(a==0&&ban>0)a=rnd([1,4]);
   if(a==0){cc++;if(cc>=K.COLLECT_STREAK_MAX){cc=0;ban=K.COLLECT_BAN}}else{cc=0;ban=Math.max(0,ban-1)}
@@ -425,7 +476,7 @@ function plan(p){let w0=W[p.sty].slice();const g=p.goal;
 function buyIntel(p,q){if(p.res<1)return 0;p.res--;q.res++;const pl=q.i?(G.plans[q.i]||[]).filter(x=>x[0]==5).map(x=>NM[x[1]]):[];
  const c={c:1,s:5,v:1,r:G.r,src:'buy',t:q.i?(pl.length?`${q.n} 本回合打算攻擊 ${[...new Set(pl)].join('、')}`:`${q.n} 本回合不打算攻擊任何人`):`${q.n} 的計畫不公開`};
  p.info++;p.hand.push(c);if(p.i==0)G.intel.unshift(c);return 1}
-function doAct(p,a,t,b=0,hm=0){if(a==0&&p.ban>0)a=rnd([1,4]);p.cur[a]++;if(a==3&&merchFree(p))p.mfree++;
+function doAct(p,a,t,b=0,hm=0){if(a==0&&p.ban>0)a=rnd([1,4]);if(a==5&&(p.cur[5]||0)>=atkMax(p)){a=4;t=null}p.cur[a]++;if(a==3&&merchFree(p))p.mfree++;
  if(a!=0){p.cs=0;p.cc=0;p.ban=Math.max(0,p.ban-1)}else{p.cc++;if(p.cc>=K.COLLECT_STREAK_MAX){p.cc=0;p.ban=K.COLLECT_BAN}}
  if(a==0){const r0=RV(p);let g=col(p);
   if(p.goal=='cap')p.frac+=K.CAP_BONUS;const k=Math.floor(p.frac);p.frac-=k;p.res+=g+k;if(p.i==0)say(`賺錢：錢 ${r0} → ${RV(p)}`)}
@@ -444,6 +495,17 @@ function doAct(p,a,t,b=0,hm=0){if(a==0&&p.ban>0)a=rnd([1,4]);p.cur[a]++;if(a==3&
 function makePreds(p){const k=p.role=='prophet'?2:1,lim=p.role=='prophet'?K.PROPHET_LAST:K.ROUNDS;if(G.r>lim)return[];
  return al().filter(q=>q!==p).map(q=>[q.i,-(q.hh.slice(-2).reduce((s,h)=>s+h[5],0)+q.thr*.2+(p.gr[q.i]||0)*.5+R()*1.5)]).sort((x,y)=>x[1]-y[1]).slice(0,k).map(x=>x[0])}
 function togglePred(i){const k=me().role=='prophet'?2:1;G.selPred=G.selPred||[];const j=G.selPred.indexOf(i);if(j>=0)G.selPred.splice(j,1);else{G.selPred.push(i);if(G.selPred.length>k)G.selPred.shift()}render()}
+/* ===== 宗師以上：AI 結盟集火 =====
+   Lv.6 宗師：你排名前 2 時，1～2 個 AI 串通攻擊你；Lv.7 傳奇：2 個；Lv.8 黑箱（地獄）：大部分回合都有 2 個（最後 2 回合 3 個）AI 聯手攻擊你，備戰更多 */
+function aiGang(){G.gang=null;const L=Math.floor(aiLv()),m=G.P[0];if(L<6||G.r<2||G.tut||!m.alive)return;
+ if(L<8){const rk=al().slice().sort((a,b)=>pubScore(b)-pubScore(a));if(rk.indexOf(m)>1)return}
+ if(R()>(L>=8?.5:L==7?.45:.4))return;
+ const want=L>=8?(G.r==K.ROUNDS?3:2):L==7?2:1+(R()<.5?1:0);
+ const cand=al().filter(p=>p.i&&p.goal!='hermit'&&!(p.goal=='guard'&&p.tgt==0)&&p.ap>=cost(p,5)).sort((a,b)=>(b.res+(b.goal=='hunter'?3:0))-(a.res+(a.goal=='hunter'?3:0)));
+ const gang=[];for(const p of cand){if(gang.length>=want)break;const pl=G.plans[p.i]||[],bm=1;
+  const b=Math.min(bm,Math.max(0,p.res-1)),np=[];let ap=p.ap-cost(p,5);for(const x of pl){if(x[0]==5)continue;const c=cost(p,x[0]);if(c<=ap){np.push(x);ap-=c}}
+  np.push([5,0,b,pl.some(x=>x[3])?1:0]);G.plans[p.i]=np;gang.push(p.i)}
+ if(gang.length){G.gang={n:gang.length,ids:gang};say(L>=8?`☠ AI 結盟：這回合有 ${gang.length} 名 AI 聯手攻擊你，快防禦！`:'⚠ 風聲：有 AI 串通好，這回合要對付你')}}
 function aiHandicap(){const L=Math.floor(aiLv());if(L>=K.AI_START_RES_FROM)G.P.forEach(p=>{if(p.i)p.res+=L-K.AI_START_RES_FROM+1})}
 /* ===== 操盤手「懸賞」 ===== */
 const btyAct=()=>(G.btys||[]).filter(b=>G.r<=b.until&&G.P[b.t].alive);
@@ -469,7 +531,7 @@ function repBuild(){const m=me(),o=G.rs0;if(!o)return;const pre='R'+G.r+' ';
  G.report={r:G.r,res:[o.res,RV(m)],vp:[o.vp,vp(m)],hand:m.hand.length-o.hand,hp:[o.hp[0],m.hp],
   ps:G.P.map((p,i)=>({n:p.n,hp:p.hp,was:o.hp[i],al:p.alive,wasAl:o.al[i]})),fight,other}}
 function repHTML(){const x=G&&G.report;if(!UI.rep||!x)return'';const d=(a,b)=>b==a?'':`<b class="${b>a?'up':'dn'}">${b>a?'+':''}${RV({res:b-a,frac:0})}</b>`;
- const nx=G.phase=='over'?'':`<p class="hint" style="margin-top:8px">下一回合（第 ${G.r} 回合）事件：<b>${evFull(G.r)}</b>${G.hunt?'　🔥 有人準備發動獵殺時刻':''}${btyAct().length?`　🎯 被懸賞：${btyAct().map(b=>G.P[b.t].n).join('、')}`:''}</p>`;
+ const nx=G.phase=='over'?'':`<p class="hint" style="margin-top:8px">下一回合（第 ${G.r} 回合）事件：<b>${evFull(G.r)}</b>${btyAct().length?`　🎯 被懸賞：${btyAct().map(b=>G.P[b.t].n).join('、')}`:''}</p>`;
  return `<div class="modal" role="dialog" aria-modal="true" aria-label="回合戰報" onclick="if(event.target==this){UI.rep=0;render()}"><div class="dialog scroll rep"><h2>第 ${x.r} 回合戰報</h2>
  <div class="rgrid"><div><small>錢</small><span>${x.res[0]} → ${x.res[1]} ${d(x.res[0],x.res[1])}</span></div><div><small>生命</small><span class="hp">${hpTxt(x.hp[1])}</span>${x.hp[1]<x.hp[0]?'<b class="dn">被打中</b>':''}</div><div><small>分數</small><span>${x.vp[0]} → ${x.vp[1]} VP ${d(x.vp[0],x.vp[1])}</span></div>${x.hand?`<div><small>情報</small><span>+${x.hand} 張</span></div>`:''}</div>
  <h3>⚔ 戰鬥</h3>${x.fight.length?`<ul class="rules">${x.fight.map(t=>`<li class="${/你/.test(t)?'me':''}">${t}</li>`).join('')}</ul>`:'<p class="hint">這回合沒有人發動攻擊。</p>'}
@@ -516,16 +578,16 @@ function advBox(m){const a=advisor();if(!a||a===m||!m.alive||G.phase!='act')retu
  const b=(k,c,l)=>`<button ${m.res>=c?'':'disabled'} onclick="${k=='intel'?`G.pend={k:'adv'};render()`:`doAdv('${k}')`}">${l}</button>`;
  return `<div class="btybox"><p><b>📊 投資報告</b>　向顧問買服務・不耗 AP・每回合 1 次<br><small>錢付給顧問（不知道是誰）</small></p><div class="opts">${b('intel',K.ADV_INTEL,`付 ${K.ADV_INTEL} 元：★5 身分線索`)}${b('atk',K.ADV_BOOST,`付 ${K.ADV_BOOST} 元：攻擊 +1`)}${b('def',K.ADV_BOOST,`付 ${K.ADV_BOOST} 元：防禦 +1`)}</div></div>`}
 function startRound(){if(G.r==1&&!G.rounds){G.rounds=[];G.newAch=[];G.bty=null;G.btys=[];G.report=null}repSnap();G.selPred=[];G.atks=[];G.offers=[];G.ioffers=[];G.phase='act';G.pend=null;G.pc={};G.P.forEach(p=>{p.b0=[p.res,p.hand.length]});
- for(const[k,v]of[...G.prom])if(v<G.r){const a=+k.split('_')[0],t=+k.split('_')[1];G.P[a].cred=Math.min(10,G.P[a].cred+K.CRED_KEEP);if(a==0)say(`🤝 你對 ${G.P[t].n} 的承諾期滿且守約：信用 +${K.CRED_KEEP}`);G.prom.delete(k)}G.tips=G.tips.filter(x=>x[2]>=G.r);
- G.hunt=0;if(G.r==1)aiHandicap();G.P.forEach(p=>{p.cur=[0,0,0,0,0,0];p.def=0;p.ap=Math.max(1,3-p.pen);p.pen=0;p.lch=0;p.ruse=0;p.sba=p.sbd=p.sround=p.gmb=p.gcov=0;p.tcU=0;p.tcN=0;p.cbA=p.cbD=p.ctr=0;UI.tcArm=null});G.deepMsg=null;G.draw=null;
+ for(const[k,v]of[...G.prom])if(v<G.r){const a=+k.split('_')[0],t=+k.split('_')[1];G.P[a].cred=Math.min(10,G.P[a].cred+credUp(G.P[a]));if(a==0)say(`🤝 你對 ${G.P[t].n} 的承諾期滿且守約：信用 +${credUp(G.P[a])}`);G.prom.delete(k)}G.tips=G.tips.filter(x=>x[2]>=G.r);
+ G.hunt=0;if(G.r==1)aiHandicap();G.P.forEach(p=>{p.cur=[0,0,0,0,0,0];p.def=p.defNext||0;p.defNext=0;p.ap=Math.max(1,3-p.pen);p.pen=0;p.lch=0;p.ruse=0;p.sba=p.sbd=p.sround=p.gmb=p.gcov=0;p.tcU=0;p.tcN=0;p.cbA=p.cbD=p.ctr=0;UI.tcArm=null});G.deepMsg=null;G.draw=null;
  if(tcOn())al().forEach(p=>{if(p.tc.length>=TC_HAND)return;const d=[tcDraw(),tcDraw()];if(p.i){p.tc.push(d.sort((a,b)=>tcPrefer(p,b)-tcPrefer(p,a))[0]);aiCardPre(p)}else G.draw=d});
  al().forEach(p=>{if(p.goal=='gamble'&&K.SPEC_ROUNDS.includes(G.r))specSteal(p);if(p.i&&escReady(p)){escape(p);p.ap--}});
  al().forEach(p=>{if(p.i)aiHide(p)});al().forEach(p=>{if(p.i&&p.goal=='manip')aiBounty(p)});
- G.warn=0;G.plans={};al().forEach(p=>{if(p.i)G.plans[p.i]=plan(p)});al().forEach(aiAdv);G.hunt=Object.values(G.plans).some(pl=>pl.some(x=>x[3]));
+ G.warn=0;G.plans={};al().forEach(p=>{if(p.i)G.plans[p.i]=plan(p)});aiGang();al().forEach(aiAdv);G.hunt=Object.values(G.plans).some(pl=>pl.some(x=>x[3]));
  G.P.forEach(p=>{p.an=anom(p);p.risk=risk(p,me())});al().forEach(p=>{p.preds=[]});al().forEach(aiAcc);
  G.surge=Math.floor((G.buys||0)/3);G.buys=0;if(evOn('leak'))G.surge=Math.max(0,G.surge-1);
- evStart();say('事件：'+evFull(G.r));if(G.hunt)say('🔥 通知：有人準備在本回合發動「獵殺時刻」（攻擊 +'+K.HUNT_MOMENT_PLUS+'）！');if(G.warn)say('🚨 全體警示：場上有玩家錢≥12！');if(me().alive&&me().ap<3)say(`⚠ 上回合攻擊失敗，本回合AP只有${me().ap}`);render()}
-function canAct(m,i){if(!m.alive||G.phase!='act'||!tutAllow(i))return false;if(i==2&&evOn('dark'))return false;if(i==0&&m.ban>0&&!escReady(m))return false;
+ evStart();say('事件：'+evFull(G.r));if(G.warn)say('🚨 全體警示：場上有玩家錢≥12！');if(me().alive&&me().ap<3)say(`⚠ 上回合攻擊失敗，本回合AP只有${me().ap}`);render()}
+function canAct(m,i){if(!m.alive||G.phase!='act'||!tutAllow(i))return false;if(i==5&&(m.cur[5]||0)>=atkMax(m))return false;if(i==2&&evOn('dark'))return false;if(i==0&&m.ban>0&&!escReady(m))return false;
  if(m.ap>=cost(m,i))return true;return (i==3&&(stratOK(m)||gambleOK(m)||merchFree(m)))||(i==4&&(guardOK(m)||hideOK(m)))}
 function act(i){const m=me();if(!canAct(m,i))return;if(G.pend&&G.pend.k!==i)G.pend=null;
  if([2,3,5].includes(i)||(i==0&&escReady(m))||(i==4&&(guardOK(m)||hideOK(m)))){G.pend={k:i};render();return}
@@ -544,7 +606,7 @@ function tg(t){const m=me(),q=G.P[t],k=G.pend.k;
  else if(k=='inc'){const o=G.P[G.pend.t];o.gr[t]=(o.gr[t]||0)+2;m.inc++;m.ap--;m.cur[3]++;m.cs=0;m.cc=0;m.ban=Math.max(0,m.ban-1);m.tr[o.i]=o.tr[0]=G.r;G.tips.push([0,o.i,G.r+mtip(m)]);say(`你向 ${o.n} 散布了關於 ${q.n} 的話術`);G.pend=null}
  else if(k=='sell'){const c=G.pend.c;if(!canRecv(q,c)){say(`${q.n} 手上已有同樣的情報，不需要重複購買`);G.pend=null}else if(q.res>=2&&R()<.6){transfer(m,q,c);q.res-=2;m.res+=K.BROKER_GAIN;m.ruse=1;m.buse++;say(`${q.n} 買下了這張情報：你+${K.BROKER_GAIN}元`)}else say(`${q.n} 拒絕了（或付不起2元）`);G.pend=null}
  else G.pend={k,t};render()}
-function atk(b){if(me().ap<cost(me(),5)){G.pend=null;return render()}const m=me(),t=G.pend.t,hm=G.pend.hm&&huntOK(m)?1:0;if(hm){G.hunt=1;say('🔥 通知：你發動了「獵殺時刻」，全場都收到通知')}m.ap-=cost(m,5);m.cs=0;doAct(m,5,t,b,hm);say(`你準備攻擊 ${G.P[t].n}${b?`（備戰+${b}）`:''}${hm?'【獵殺時刻】':''}`);G.pend=null;render()}
+function atk(b){if(me().ap<cost(me(),5)){G.pend=null;return render()}const m=me(),t=G.pend.t,hm=G.pend.hm&&huntOK(m)?1:0;if(hm){say('🔥 你秘密發動了「獵殺時刻」（攻擊 +'+K.HUNT_MOMENT_PLUS+'）')}m.ap-=cost(m,5);m.cs=0;doAct(m,5,t,b,hm);say(`你準備攻擊 ${G.P[t].n}${b?`（備戰+${b}）`:''}${hm?'【獵殺時刻】':''}`);G.pend=null;render()}
 function trade(kind,st){const m=me(),t=G.pend.t,q=G.P[t];
  if(kind==3){G.pend={k:'inc',t};render();return}
  const free=merchFree(m);if(!free&&m.ap<1){G.pend=null;return render()}G.pend=null;if(free)m.mfree++;else m.ap--;m.cur[3]++;m.cs=0;m.cc=0;m.ban=Math.max(0,m.ban-1);m.tr[t]=q.tr[0]=G.r;G.tips.push([0,t,G.r+mtip(m)]);
@@ -569,46 +631,46 @@ function endTurn(){if(G.draw){const m0=me();if(m0.tc.length<TC_HAND)m0.tc.push(G
  G.phase=G.offers.length?'offers':G.ioffers.length?'ioffers':'go';if(G.phase=='go')finish();else render()}
 function offer(ok){const i=G.offers.shift(),q=G.P[i],m=me();if(trust(q))ok=1;if(ok&&m.res>=1){m.res--;q.res++;q.pm++;G.prom.set(i+'_0',G.r+K.PROM_ROUNDS-1);say(`你付1元，${q.n} 承諾不攻擊你`)}
  if(!G.offers.length)G.phase=G.ioffers.length?'ioffers':'go';if(G.phase=='go')finish();else render()}
-function ioffer(ok){const[i,c]=G.ioffers.shift(),q=G.P[i],m=me();if(ok&&m.res>=2&&q.alive){transfer(q,m,c);m.res-=2;q.res+=K.BROKER_GAIN;q.buse++;say(`你向情報販子 ${q.n} 買了一張情報`)}
+function ioffer(ok){const[i,c]=G.ioffers.shift(),q=G.P[i],m=me();if(ok&&m.res>=2&&q.alive){transfer(q,m,c);m.res-=2;q.res+=K.BROKER_GAIN;q.buse++;say(`你向匿名的情報販子買了一張情報`)}
  if(!G.ioffers.length)G.phase='go';if(G.phase=='go')finish();else render()}
-function resolve(){G.atks.sort(()=>R()-.5);const done=new Set(),gd=new Set();
+function resolve(){const atkd=new Set(G.atks.filter(x=>G.P[x[0]].alive).map(x=>x[1]));G.P.forEach(q=>{q.defNext=q.alive&&q.def>0&&!atkd.has(q.i)?Math.min(K.DEF_KEEP,q.def):0});G.atks.sort(()=>R()-.5);const done=new Set(),gd=new Set();
  for(const[a,t,b,hm]of G.atks){const A=G.P[a],T=G.P[t];if(!A.alive||!T.alive)continue;
   if(G.prom.has(a+'_'+t)){const pb=A.goal=='honor'?0:A.goal=='dbl'?.8:({激進:.5,操盤:.4})[A.sty]||.15;
    if(a&&R()>pb){say(`🤝 ${A.n} 遵守承諾，取消攻擊 ${T.n}`);A.cur[5]--;A.res+=b;continue}
    const d=(evOn('trust')?3:2)-(A.goal=='dbl'?1:0);A.cred=Math.max(0,A.cred-d);A.beti++;A.thr=cl(A.thr+1,0,10);T.gr[a]=(T.gr[a]||0)+2;G.prom.delete(a+'_'+t);say(`🗡 ${A.n} 背叛了對 ${T.n} 的承諾！（${A.n}信用-${d}）`)}
-  A.lch=1;A.atkN++;T.gr[a]=(T.gr[a]||0)+1;const wn=T.preds.includes(a);let gb=0;const miss=[],cov=[];
+  A.lch=1;A.atkN++;T.tgtd=(T.tgtd||0)+1;if(T.goal=='avenge'&&t==0&&T.tgtd<=K.RAGE_CAP)say(`😠 記仇：被 ${A.n} 攻擊，+${K.RAGE_VP} VP`);T.gr[a]=(T.gr[a]||0)+1;const wn=T.preds.includes(a);let gb=0;const miss=[],cov=[];
   for(const g of G.P)if(g.goal=='guard'&&g.tgt==t&&g.alive&&g!==A){if(g.gcov){gb=K.GUARD_PLUS;cov.push(g)}else if(!gd.has(g.i+'_'+G.r))miss.push(g)}
-  const av=K.ATK_BASE+b+(hm?K.HUNT_MOMENT_PLUS:0)+A.sba+A.cbA;let dv=K.DEF_BASE+T.def*defB()+(wn?1:0)+(K.GUARD_STACK||!T.def?gb:0)+T.sbd+T.cbD;if(hidOn(T))dv=Math.max(dv,av+1);
-  if(hm)say(`🔥 ${A.n} 發動「獵殺時刻」攻擊 ${T.n}（攻擊 +${K.HUNT_MOMENT_PLUS}）`);
+  const av=K.ATK_BASE+b+(hm?K.HUNT_MOMENT_PLUS:0)+A.sba+A.cbA+(A.goal=='avenge'&&(A.gr[t]||0)>0?K.AVENG_ATK:0);let dv=K.DEF_BASE+T.def*defB()+(wn?1:0)+(K.GUARD_STACK||!T.def?gb:0)+T.sbd+T.cbD;if(hidOn(T))dv=Math.max(dv,av+1);
+  if(hm&&t==0)say(`🔥 ${A.n} 對你發動「獵殺時刻」（攻擊 +${K.HUNT_MOMENT_PLUS}）`);
   if(av>=dv){const BT=btyOf(T);if(BT&&a!=BT.by){const B=G.P[BT.by];B.manip++;if(BT.pot>0){const w=Math.min(K.BOUNTY_REWARD,BT.pot);BT.pot-=w;A.res+=w;say(`🎯 ${A.n} 打中被懸賞的 ${T.n}，領到賞金 +${w} 元`)}else say(`🎯 ${T.n}（被懸賞）被 ${A.n} 打中，賞金已領完`)}
    if(T.goal=='tough'&&!T.escR&&T.res<=K.TOUGH_ESC_RES)T.escR=G.r;A.hits++;const sl=Math.min(K.ATK_STEAL,Math.floor(T.res));T.res-=sl;A.res+=sl;if(A.goal=='hunter')A.res+=K.HUNTER_HIT_RES;if(G.r>=K.HUNT_COUNT_FROM)A.ghits++;T.hurt++;if(A.goal=='avenge'&&(A.gr[t]||0)>0){A.rev++;A.res+=K.AVENG_REGAIN;if(!a)say(`🗡 以牙還牙：打中仇人 ${T.n}，+${K.AVENG_REGAIN} 元、+${K.AVENG_VP} VP`)}
    miss.forEach(g=>{gd.add(g.i+'_'+G.r);g.gfail++});
    T.hp=G.r<K.KILL_FROM?Math.max(1,T.hp-1):T.hp-1;if(T.hp==1)T.wasDying=1;            // 打中扣 1 生命；第 3 回合前最少留 1
    if(T.hp<=0){T.hp=0;T.alive=0;T.out=G.r;A.kills++;say(`💀 ${A.n} 淘汰了 ${T.n}`)}
-   else say(`⚔ ${A.n} 攻擊 ${T.n} 成功（攻${av}≥防${dv}）：${T.n} 生命 −1，剩 ${T.hp}${sl?`；被搶 ${sl} 元`:''}`)}
-  else{A.pen=K.ATK_FAIL_PEN;T.blk=(T.blk||0)+1;if(hidOn(T))T.hideBlk=(T.hideBlk||0)+1;
-   if(T.ctr&&A.alive){A.hp=G.r<K.KILL_FROM?Math.max(1,A.hp-1):A.hp-1;say(`🔁 ${T.n} 的「反擊」：${A.n} 生命 −1，剩 ${Math.max(0,A.hp)}`);if(A.hp<=0){A.hp=0;A.alive=0;A.out=G.r;T.kills++;say(`💀 ${T.n} 反擊淘汰了 ${A.n}`)}}cov.forEach(g=>{g.gprog++;if(g.i==0&&g.gprog<=K.GUARD_VP_CAP)say(`🛡 守護成功：+${K.GUARD_VP} VP`)});say(`🛡 ${A.n} 攻擊 ${T.n} 失敗（防${dv}>攻${av}）${wn?'，預警生效':''}`)}}}
+   else say(`⚔ ${A.n} 攻擊 ${T.n} 成功${a==0||t==0?`（攻${av}≥防${dv}）`:''}：${T.n} 生命 −1，剩 ${T.hp}${sl?`；被搶 ${sl} 元`:''}`)}
+  else{A.pen=K.ATK_FAIL_PEN;T.blk=(T.blk||0)+1;if(b>0){T.res+=b;if(t==0)say(`🛡 你擋下 ${A.n}，他備戰花的 ${b} 元歸你`)}if(hidOn(T))T.hideBlk=(T.hideBlk||0)+1;
+   if(T.ctr&&A.alive){A.hp=G.r<K.KILL_FROM?Math.max(1,A.hp-1):A.hp-1;say(`🔁 ${T.n} 的「反擊」：${A.n} 生命 −1，剩 ${Math.max(0,A.hp)}`);if(A.hp<=0){A.hp=0;A.alive=0;A.out=G.r;T.kills++;say(`💀 ${T.n} 反擊淘汰了 ${A.n}`)}}cov.forEach(g=>{g.gprog++;if(g.i==0&&g.gprog<=K.GUARD_VP_CAP)say(`🛡 守護成功：+${K.GUARD_VP} VP`)});say(`🛡 ${A.n} 攻擊 ${T.n} 失敗${a==0||t==0?`（防${dv}>攻${av}）`:''}${wn?'，預警生效':''}${K.ATK_FAIL_PEN?`；${A.n} 下回合 −${K.ATK_FAIL_PEN} AP`:''}`)}}}
 function finish(){resolve();
  al().forEach(p=>{let hit=0;p.preds.forEach(pt=>{p.predN++;if(G.P[pt].lch){if(p.role=='prophet'){if(hit<2){hit++;p.pvp++;if(p.i==0)say(`🎯 預言成功：${G.P[pt].n} 本回合確實發動攻擊！+1VP`)}}else{p.predOk++;if(p.i==0)say(p.predOk<=4?'🎯 預測正確！+1VP':'🎯 預測正確（預測VP已達上限4，不再加分）')}}})});
  G.P.forEach(p=>{p.preds=[];p.npreds=[]});
- if(G.r==K.ROUNDS)for(const[k]of G.prom){const a=+k.split('_')[0];G.P[a].cred=Math.min(10,G.P[a].cred+K.CRED_KEEP)}
+ if(G.r==K.ROUNDS)for(const[k]of G.prom){const a=+k.split('_')[0];G.P[a].cred=Math.min(10,G.P[a].cred+credUp(G.P[a]))}
  G.P.forEach(p=>{if(p.b0&&(p.alive||p.out==G.r))(p.bf=p.bf||[]).push(bfOf(p))});G.pc={};G.P.forEach(p=>{p.hh.push(p.cur.slice());p.thr=cl(p.thr+2*p.cur[5]-(p.cur[5]?0:1)+(evOn('panic')?1:0),0,10)});
  repBuild();if(G.r==4)G.P.forEach(p=>{p.vp4=vp(p)});snapRound();G.r++;if(G.r<=K.ROUNDS&&!G.tut&&!SAVE.noRep)UI.rep=1;if(G.r>K.ROUNDS){accResolve();G.phase='over';if(UI.mode!='教學')recordGame();else G.newAch=[];render()}else startRound()}
 const nC=(p,k)=>p.cards.filter(x=>x>=k).length;
 function gok(p){switch(p.goal){case'hunter':return p.kills>=1||p.ghits>=K.HUNT_HITS;case'guard':return G.P[p.tgt].alive&&p.gfail==0;case'cap':return p.res>=K.CAP_GOAL;case'manip':return p.manip>=K.MANIP_N;case'dbl':return p.beti>=2;
- case'honor':return p.pm>=K.HONOR_PROM&&p.beti==0;case'avenge':return p.alive&&p.hurt>=K.TOUGH_N;case'merch':return sum(p.hh.map(h=>h[3]))>=K.MERCH_N;case'tough':return p.alive&&p.hurt>=K.TOUGH_N;
+ case'honor':return p.pm>=K.HONOR_PROM&&p.beti==0;case'avenge':return true;case'merch':return sum(p.hh.map(h=>h[3]))>=K.MERCH_N;case'tough':return p.alive&&p.hurt>=K.TOUGH_N;
  case'hermit':return p.alive&&p.atkN==0&&p.thr<=K.HERMIT_THR&&p.res>=K.HERMIT_RES;case'gamble':return p.bspent>=K.GAMB_SPENT&&p.hits>=K.GAMB_HITS;case'obs':return nC(p,3)>=6||nC(p,4)>=4;default:return true}}
 const moneyVP=p=>p.goal=='cap'?Math.floor(p.res/K.CAP_RPV):p.goal=='gamble'?Math.floor(p.res/K.RES_PER_VP):Math.min(K.MONEY_VP_CAP,Math.floor(p.res/K.RES_PER_VP));
 function vp(p){const rpv=p.goal=='cap'?K.CAP_RPV:K.RES_PER_VP,kv=p.goal=='hunter'?K.HUNTER_KILL_VP:K.KILL_VP;
  let gv=p.goal=='dbl'?Math.min(p.beti,K.DBL_MAX)*K.DBL_EACH:(gok(p)?(GV[p.goal]??8):0);if(p.allin)gv*=p.allinX;if(p.goal=='guard')gv+=Math.min(p.gprog,K.GUARD_VP_CAP)*K.GUARD_VP;
- return Math.floor((p.alive?5:0)+moneyVP(p)+p.kills*kv+gv+(p.avp||0)+p.svp+p.evp+p.cvp+infoVP(p)+(p.goal=='avenge'?(p.rev||0)*K.AVENG_VP:0)+.5)}
+ return Math.floor((p.alive?5:0)+moneyVP(p)+p.kills*kv+gv+(p.avp||0)+p.svp+p.evp+p.cvp+infoVP(p)+(p.goal=='avenge'?(p.rev||0)*K.AVENG_VP+Math.min(p.tgtd||0,K.RAGE_CAP)*K.RAGE_VP:0)+.5)}
 function vpParts(p){const rpv=p.goal=='cap'?K.CAP_RPV:K.RES_PER_VP,kv=p.goal=='hunter'?K.HUNTER_KILL_VP:K.KILL_VP,ok=gok(p),full=GV[p.goal]??8;
- let gv=p.goal=='dbl'?Math.min(p.beti,K.DBL_MAX)*K.DBL_EACH:(ok?full:0),gn=p.goal=='dbl'?`背叛 ${Math.min(p.beti,K.DBL_MAX)} 次 × ${K.DBL_EACH}`:ok?(G.phase=='over'?'已達成':'目前符合（要保持到最後）'):`未達成（達成可得 ${full}）`;
+ let gv=p.goal=='dbl'?Math.min(p.beti,K.DBL_MAX)*K.DBL_EACH:(ok?full:0),gn=p.goal=='dbl'?`背叛 ${Math.min(p.beti,K.DBL_MAX)} 次 × ${K.DBL_EACH}`:ok?(ABIL.includes(p.goal)?'能力型，持有就有':G.phase=='over'?'已達成':'目前符合（要保持到最後）'):`未達成（達成可得 ${full}）`;
  if(p.goal=='guard'){const g=Math.min(p.gprog,K.GUARD_VP_CAP)*K.GUARD_VP;if(g){gv+=g;gn+=`；守護成功 +${g}`}}
  if(p.allin){gv*=p.allinX;gn+=p.allinX?`；孤注一擲成功 ×${K.ALLIN_X}`:'；孤注一擲失敗，歸零'}
  const iv=Math.round(infoVP(p)*10)/10,pr=p.avp||0;
  return [['存活',p.alive?5:0,p.alive?'活到最後 5 分':'已淘汰，0 分'],['錢',moneyVP(p),p.goal=='cap'?`${RV(p)} 元 ÷ ${K.CAP_RPV}（資本家不設上限）`:p.goal=='gamble'?`${RV(p)} 元 ÷ ${K.RES_PER_VP}（賭徒不設上限）`:`${RV(p)} 元 ÷ ${K.RES_PER_VP}，最多 ${K.MONEY_VP_CAP} 分`],['隱藏目標',gv,gn],
-  ['擊殺',p.kills*kv,`淘汰 ${p.kills} 人，每人 ${kv}`],['指認',pr,G.phase=='over'?`指認 ${p.accN||0} 人，猜對 ${p.accOk||0} 人`:'最後一回合押錢指認身分'],['情報',iv,`手上 ${p.hand.length} 張`]].concat(p.svp?[['走私',p.svp,`走私 ${p.suse} 次`]]:[]).concat(p.evp?[['死裡逃生',p.evp,'技能另外加分']]:[]).concat(p.cvp?[['黑市卡',p.cvp,`用了 ${p.cvp} 張`]]:[]).concat(p.goal=='avenge'?[['以牙還牙',(p.rev||0)*K.AVENG_VP,`打中仇人 ${p.rev||0} 次，每次 +${K.AVENG_VP}`]]:[])}
+  ['擊殺',p.kills*kv,`淘汰 ${p.kills} 人，每人 ${kv}`],['指認',pr,G.phase=='over'?`指認 ${p.accN||0} 人，猜對 ${p.accOk||0} 人`:'最後一回合押錢指認身分'],['情報',iv,`手上 ${p.hand.length} 張`]].concat(p.svp?[['走私',p.svp,`走私 ${p.suse} 次`]]:[]).concat(p.evp?[['死裡逃生',p.evp,'技能另外加分']]:[]).concat(p.cvp?[['黑市卡',p.cvp,`用了 ${p.cvp} 張`]]:[]).concat(p.goal=='avenge'?[['記仇',Math.min(p.tgtd||0,K.RAGE_CAP)*K.RAGE_VP,`被攻擊 ${p.tgtd||0} 次，每次 +${K.RAGE_VP}（最多 ${K.RAGE_CAP}）`],['以牙還牙',(p.rev||0)*K.AVENG_VP,`打中仇人 ${p.rev||0} 次，每次 +${K.AVENG_VP}`]]:[])}
 const fmtV=v=>Math.round(v*10)/10;
 function vpHTML(p){const ps=vpParts(p),raw=fmtV(ps.reduce((a,x)=>a+x[1],0));
  return `<table class="vpt"><tbody>${ps.map(([l,v,n])=>`<tr class="${v?'':'z'}"><td>${l}</td><td class="num">${fmtV(v)}</td><td>${n}</td></tr>`).join('')}</tbody><tfoot><tr><td>合計</td><td class="num">${vp(p)}</td><td>${raw==vp(p)?'':`${raw} 四捨五入`}</td></tr></tfoot></table>`}
@@ -635,7 +697,7 @@ function scoreHTML(){if(!UI.score)return'';const m=me();
  <p class="hint" style="margin-top:8px">如果現在結束遊戲，你會拿到這個分數。其他人的分數要到結算才會公開。</p>
  <div class="foot"><span></span><button class="primary" onclick="UI.score=0;render()">知道了</button></div></div></div>`}
 function prog(p){const o={hunter:`命中 ${p.ghits}/${K.HUNT_HITS}（擊殺 ${p.kills}）；獵殺時刻${p.hmU?'已使用':G.r>=K.HUNT_MOMENT_FROM?'可用（攻擊選單）':`第 ${K.HUNT_MOMENT_FROM} 回合起可用`}`,guard:`守護失敗 ${p.gfail} 次（需0）；守護成功 ${Math.min(p.gprog,K.GUARD_VP_CAP)}/${K.GUARD_VP_CAP}（每次 +${K.GUARD_VP} VP）`,cap:`錢 ${RV(p)}/${K.CAP_GOAL}（賺錢多 +${K.CAP_BONUS}）`,manip:`懸賞目標被打中 ${p.manip}/${K.MANIP_N}；懸賞剩 ${K.BOUNTY_USES-(p.bty||0)} 次${btyAct().some(b=>b.by==p.i)?`；懸賞中：${btyAct().filter(b=>b.by==p.i).map(b=>`${G.P[b.t].n}（到第 ${b.until} 回合，賞金剩 ${b.pot}）`).join('、')}`:''}`,strategist:`投資報告賣出 ${p.advN||0} 次，共賺 ${p.advM||0} 元`,
- dbl:`背叛 ${Math.min(p.beti,K.DBL_MAX)}/${K.DBL_MAX}（每次+${K.DBL_EACH}VP）`,honor:`免 AP 交易剩 ${K.MERCH_FREE-p.mfree} 次；承諾 ${p.pm}/${K.HONOR_PROM}，背叛 ${p.beti} 次（需0）；信用 ${p.cred}${trust(p)?'，承諾不能被拒絕':`（≥${K.HONOR_TRUST} 時承諾不能被拒絕）`}`,avenge:`被打中 ${p.hurt}/${K.TOUGH_N}${p.alive?'，存活中':'，已淘汰'}；以牙還牙 ${p.rev} 次`,merch:`交易 ${sum(p.hh.map(h=>h[3]))+p.cur[3]}/${K.MERCH_N}；免 AP 交易剩 ${K.MERCH_FREE-p.mfree} 次`,tough:`被打中 ${p.hurt}/${K.TOUGH_N}；死裡逃生${p.escU?'已使用':escReady(p)?'可用（賺錢選單）':p.escR?'已觸發，下回合可用':`：錢 ≤${K.TOUGH_ESC_RES} 時被打中才會觸發`}`,
+ dbl:`背叛 ${Math.min(p.beti,K.DBL_MAX)}/${K.DBL_MAX}（每次+${K.DBL_EACH}VP）`,honor:`免 AP 交易剩 ${K.MERCH_FREE-p.mfree} 次；承諾 ${p.pm}/${K.HONOR_PROM}，背叛 ${p.beti} 次（需0）；信用 ${p.cred}${trust(p)?'，承諾不能被拒絕':`（≥${K.HONOR_TRUST} 時承諾不能被拒絕）`}`,avenge:`能力型；記仇 ${Math.min(p.tgtd||0,K.RAGE_CAP)}/${K.RAGE_CAP}（被攻擊 ${p.tgtd||0} 次）；以牙還牙 ${p.rev} 次`,merch:`交易 ${sum(p.hh.map(h=>h[3]))+p.cur[3]}/${K.MERCH_N}；免 AP 交易剩 ${K.MERCH_FREE-p.mfree} 次`,tough:`被打中 ${p.hurt}/${K.TOUGH_N}；死裡逃生${p.escU?'已使用':escReady(p)?'可用（賺錢選單）':p.escR?'已觸發，下回合可用':`：錢 ≤${K.TOUGH_ESC_RES} 時被打中才會觸發`}`,
  hermit:`已攻擊 ${p.atkN} 次（需0）、威脅 ${p.thr}（≤${K.HERMIT_THR}）、錢 ${RV(p)}（≥${K.HERMIT_RES}）`,gamble:`備戰花費 ${p.bspent}/${K.GAMB_SPENT}、命中 ${p.hits}/${K.GAMB_HITS}；賭博累計 ${p.gnet>=0?'+':''}${p.gnet}`,obs:`≥3星 ${nC(p,3)}/6 或 ≥4星 ${nC(p,4)}/4；細緻觀察剩 ${K.DEEP_USES-p.deep} 次；探索 ${K.EXPLORER_P*100}% 多 1 元`,
  strategist:`投資報告賣出 ${p.advN||0} 次，共賺 ${p.advM||0} 元`,broker:`已賣情報 ${p.buse}/${K.BROKER_MAX}；走私 ${p.suse}/${K.SMUGGLER_MAX}（持有 ${p.hand.length} 張，需 3 張）`,speculator:`第 ${K.SPEC_ROUNDS.join('、')} 回合開始時拿走隨機一人 ${K.SPEC_STEAL} 元`,explorer:`探索有 ${K.EXPLORER_P*100}% 機率+1元`,smuggler:`走私 ${p.suse}/${K.SMUGGLER_MAX}（持有情報 ${p.hand.length} 張，需3張）`,prophet:`預言得分 ${p.pvp} VP`};return o[p.goal]}
 const bar=(l,v,m)=>`<div class="b"><b>${l}</b><i style="width:${Math.min(v,m)/m*140}px"></i><span>${v}</span></div>`;
@@ -776,7 +838,7 @@ const ACH=[
  {role:'dbl',k:'r_dbl_mask',n:'完美偽裝',d:'背叛 2 次，而且沒有任何 AI 猜出你是雙面人',t:c=>c.m.goal=='dbl'&&c.m.beti>=2&&c.hidden},
  {role:'obs',k:'r_obs',n:'全知之眼',d:'結算時持有 4 張 ★5 情報',t:c=>c.m.goal=='obs'&&nC(c.m,5)>=4},
  {role:'honor',k:'r_honor',n:'一諾千金',d:'達成目標、信用滿 10，並拿到第一名',t:c=>c.m.goal=='honor'&&c.ok&&c.m.cred>=10&&c.win},
- {role:'avenge',k:'r_avenge',n:'以牙還牙',d:'打中仇人 2 次以上，並達成目標',t:c=>c.m.goal=='avenge'&&c.ok&&(c.m.rev||0)>=2},
+ {role:'avenge',k:'r_avenge',n:'以牙還牙',d:'單局打中仇人 2 次以上',t:c=>c.m.goal=='avenge'&&(c.m.rev||0)>=2},
  {role:'hermit',k:'r_hermit',n:'超然脫俗',d:'用「脫俗」讓 2 次以上的攻擊失敗，並達成目標',t:c=>c.m.goal=='hermit'&&c.ok&&(c.m.hideBlk||0)>=2},
  {role:'gamble',k:'r_gamble',n:'梭哈之王',d:'孤注一擲成功，並拿到第一名',t:c=>c.win&&c.m.goal=='gamble'&&c.m.allin&&c.m.allinX},
  {role:'broker',k:'r_broker',n:'走私大王',d:'一局走私 4 次',t:c=>c.m.goal=='broker'&&c.m.suse>=K.SMUGGLER_MAX},
@@ -797,7 +859,7 @@ function achMigrate(S){if(S.achV>=2)return;S.achS=S.achS||{};const H=S.hist||[],
 const AI_LV_NAMES=['新手','入門','熟練','老手','高手','大師','宗師','傳奇','黑箱'],AI_LV_MAX=8;
 // 大師以上的新能力：Lv.6 宗師＝AI 更敢指認；Lv.7 傳奇＝AI 結盟，共享對你的情報；Lv.8 黑箱＝AI 互相知道彼此身分，一起推理你
 const AI_LV_DELTA={1:.8,2:.4,3:.1,4:-.2,5:-.4,6:-.6};   // 每局依名次調整；前 5 局拿第一名再多 +0.4（太快上手）
-const aiLv=()=>window.SIM_AIL!=null?window.SIM_AIL:(UI.mode=='教學'?0:Math.max(0,Math.min(AI_LV_MAX,SAVE.ail||0)));
+const aiLv=()=>window.SIM_AIL!=null?window.SIM_AIL:(UI.mode=='教學'?0:UI.mode=='每日'&&UI.daily?DAILY_DIFF[UI.daily.d].lv:Math.max(0,Math.min(AI_LV_MAX,SAVE.ail||0)));
 const aiLvName=v=>`${AI_LV_NAMES[Math.floor(v)]}（Lv.${Math.floor(v)}）`;
 function aiLvUpdate(rank){const S=SAVE;if(!S.aiAuto)return 0;const a=S.ail||0;let d=AI_LV_DELTA[rank]||0;if(rank==1&&S.games<=5)d+=.4;
  S.ail=Math.max(0,Math.min(AI_LV_MAX,Math.round((a+d)*10)/10));return Math.floor(S.ail)-Math.floor(a)}
@@ -812,7 +874,7 @@ function storeSave(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE))}cat
 function snapRound(){const skip=['事件：','你賺錢','你探索','你進入防禦','✨','⚠','🚨'],pre='R'+G.r+' ';
  G.rounds.push({r:G.r,evn:evName(G.r),acts:G.P.map(p=>p.cur.slice()),al:G.P.map(p=>p.alive?1:0),
   ev:G.log.filter(x=>x.startsWith(pre)).map(x=>x.slice(pre.length)).filter(x=>!skip.some(k=>x.startsWith(k))).reverse()})}
-function recordGame(){const m=me(),rk=G.P.slice().sort((x,y)=>vp(y)-vp(x)||y.res-x.res||y.cred-x.cred),rank=rk.indexOf(m)+1,v=vp(m),ok=gok(m),S=SAVE;
+function recordGame(){if(UI.mode=='每日'){dailyRecord();return}const m=me(),rk=G.P.slice().sort((x,y)=>vp(y)-vp(x)||y.res-x.res||y.cred-x.cred),rank=rk.indexOf(m)+1,v=vp(m),ok=gok(m),S=SAVE;
  S.games++;if(rank==1)S.wins++;S.best=Math.max(S.best,v);if(ok)S.goals[m.goal]=1;G.aiFrom=S.ail||0;G.aiStep=aiLvUpdate(rank);lrnUpdate(m);
  const md=achMd(UI.mode),M=mst(S,md),A=achOf(S,md),open0=openRoles();M.games++;if(rank==1)M.wins++;if(ok)M.goals[m.goal]=1;
  const accd=G.P.filter(q=>q.i&&q.acc&&q.acc[0]),c={m,S:M,win:rank==1,ok,vp:v,atk:sum(m.hh.map(h=>h[5])),lv:Math.floor(G.aiFrom||0),expose:exposeAvg(m),accd:accd.length,accdOk:accd.filter(q=>q.acc[0].g==m.goal).length,hidden:G.P.filter(q=>q.i).every(q=>postAI(q,m)[0][0]!=m.goal)&&!accd.some(q=>q.acc[0].g==m.goal)},got=[];
@@ -838,34 +900,232 @@ function recordsHTML(){const t=UI.rectab||'ach';
  <div class="foot"><button class="ghost" onclick="UI.clr=false;go(UI.recback||'mode')">返回</button>${UI.clr?`<span><span class="rd">確定清除全部成就與紀錄？</span> <button onclick="{const i=SAVE.inst;SAVE=newSave();if(i)SAVE.inst=i}storeSave();UI.clr=false;UI.hsel=null;render()">確定清除</button> <button class="ghost" onclick="UI.clr=false;render()">取消</button></span>`:`<button class="ghost" onclick="UI.clr=true;render()">清除紀錄</button>`}</div></div>`}
 function openRecords(tab,back){UI.rectab=tab||'ach';UI.hsel=null;UI.clr=false;UI.recback=back||'mode';go('records')}
 loadSave();
+/* ===== 視覺化規則 ===== */
+function rulesViz(){const vpSeg=[['隱藏目標','5～12',10,'var(--accent)','最大來源，每種身分不同'],['活到最後','5',5,'var(--k1)','被淘汰就沒有'],['錢',`≤${K.MONEY_VP_CAP}`,K.MONEY_VP_CAP,'var(--gold)',`每 ${K.RES_PER_VP} 元 1 分`],['擊殺',`${K.KILL_VP}/人`,K.KILL_VP,'var(--danger)','淘汰一名玩家'],['指認',`≤${2*K.ACC_VP}`,2*K.ACC_VP,'#B07CE8','最後一回合押注猜身分'],['情報',`${K.INFO_VP}/張`,1.2,'var(--mu)','結算時手上的情報']];
+ const tot=vpSeg.reduce((s,x)=>s+x[2],0);
+ const acts=[["💰","賺錢",1,"+2 元（景氣繁榮 +3）"],['🔍','探索',1,'拿 1 張身分線索'],['👁','觀察',1,`排除對方 ${K.OBS_ELIM} 種身分`],['🤝','交易',1,'買情報或簽承諾'],['🛡','防禦',1,`護盾 +${K.DEFEND_BONUS}，沒被打會保留（最多 ${K.DEF_KEEP} 層）`],['⚔','攻擊',2,`可花錢備戰（最多 +${K.BOOST_MAX}）`]];
+ const pip=n=>`<i class="rvpip">${'●'.repeat(n)}</i>`;
+ return `<div class="rv">
+ <section><h3>怎麼贏：${K.ROUNDS} 回合後，分數（VP）最高的人獲勝</h3>
+  <div class="rvbar" role="img" aria-label="分數來源比例">${vpSeg.map(x=>`<span style="flex:${x[2]};background:${x[3]}" title="${x[0]}：${x[4]}">${x[2]/tot>.12?x[0]:''}</span>`).join('')}</div>
+  <ul class="rvleg">${vpSeg.map(x=>`<li><i style="background:${x[3]}"></i><b>${x[0]}</b><span class="num">${x[1]}</span><small>${x[4]}</small></li>`).join('')}</ul>
+  <p class="hint">平手時比錢，再比信用。資本家、賭徒的錢換分數沒有上限。</p></section>
+ <section><h3>每回合怎麼進行</h3>
+  <ol class="rvflow"><li><b>① 回合開始</b><small>公布隨機事件（0～2 件）<br>抽戰術卡</small></li><li><b>② 你行動</b><small>用 3 點 AP 選行動<br>可以打 1 張戰術卡</small></li><li><b>③ 同時結算</b><small>AI 一起行動<br>所有攻擊同時判定</small></li><li><b>④ 看戰報</b><small>誰打了誰、誰賺錢<br>預告下回合事件</small></li></ol>
+  <ol class="rvtrack">${[...Array(K.ROUNDS).keys()].map(i=>`<li class="${i+1>=K.KILL_FROM?'kill':''}${i+1==K.ROUNDS?' last':''}"><b>${i+1}</b></li>`).join('')}</ol>
+  <p class="hint"><span class="rvk"></span>第 ${K.KILL_FROM} 回合起生命歸零會被淘汰；第 ${K.ROUNDS} 回合可以押注指認身分。</p></section>
+ <section><h3>6 種行動（每回合 3 點 AP）</h3>
+  <div class="rvacts">${acts.map(([ic,n,c,d])=>`<div><span class="ic">${ic}</span><b>${n}</b>${pip(c)}<small>${d}</small></div>`).join('')}</div></section>
+ <section><h3>戰鬥怎麼算</h3>
+  <div class="rvfight"><div class="side a"><b>⚔ 攻擊值</b><span class="eq">${K.ATK_BASE} ＋ 備戰（每 1 元 +1，最多 +${K.BOOST_MAX}）＋ 卡片／技能</span></div><div class="vs">vs</div><div class="side d"><b>🛡 防禦值</b><span class="eq">${K.DEF_BASE} ＋ 護盾層數 ＋ 卡片／技能</span></div></div>
+  <div class="rvres"><div class="ok"><b>攻擊 ≥ 防禦　→　命中</b><small>對方 −1 ♥，你搶走 ${K.ATK_STEAL} 元</small></div><div class="no"><b>攻擊 ＜ 防禦　→　擋下</b><small>攻擊方備戰花的錢歸你，他下回合 −${K.ATK_FAIL_PEN} AP</small></div></div>
+  <p class="rvhp"><span class="hp">${'♥︎'.repeat(K.HP_MAX)}</span>　每人 ${K.HP_MAX} 點生命，被打中扣 1，第 ${K.KILL_FROM} 回合起歸零就淘汰（之前最少留 1 點）</p></section>
+ <section><h3>情報：身分線索有多可信</h3>
+  <div class="rvstars">${[[3,60],[4,80],[5,100]].map(([s,p])=>`<div><b>${'★'.repeat(s)}</b><span class="bar"><i style="width:${p}%"></i></span><span class="num">${p}%</span></div>`).join('')}</div>
+  <p class="hint">同一個人的線索收集越多張，越能推出他的身分；「觀察」可以直接排除不可能的身分。</p></section>
+ <section><h3>錢可以拿來做什麼</h3>
+  <div class="rvmoney"><span>⚔ 備戰加攻擊</span><span>🔍 買情報</span><span>✨ 發動技能</span><span>🃏 打黑市卡</span><span>📈 每 ${K.RES_PER_VP} 元 = 1 分</span></div>
+  <p class="hint">被打中會被搶 ${K.ATK_STEAL} 元。錢花掉就不算分，存錢和花錢要取捨。</p></section>
+ <section><h3>12 種隱藏身分</h3>
+  <div class="rvroles">${Object.keys(GL).map(k=>{const lk=typeof roleOpen=='function'&&!roleOpen(k);return `<div class="${lk?'lk':''}">${artImg(k,'gthumb')}<b>${lk?'🔒 ':''}${GL[k][0]}</b><small>${GTYPE[k]||''}${ABIL.includes(k)?'・能力型':''}</small></div>`}).join('')}</div>
+  <p class="hint">每局抽 6 種，不會重複。能力型拿到就有基本分，其他要達成條件才有分。</p></section>
+ </div>`}
+
+/* ===== 音效、動畫、震動回饋（音效全部用 Web Audio 即時合成，不需要音檔） ===== */
+const OPT=()=>{const o=SAVE.opt||(SAVE.opt={});if(o.sfx==null)o.sfx=1;if(o.mus==null)o.mus=0;if(o.vib==null)o.vib=1;return o};
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+let ACX=null,SFXG=null,MUSG=null;
+function actx(){if(!ACX){try{ACX=new(window.AudioContext||window.webkitAudioContext)();SFXG=ACX.createGain();SFXG.gain.value=.9;SFXG.connect(ACX.destination)}catch(e){ACX=null}}if(ACX&&ACX.state=='suspended')ACX.resume();return ACX}
+function tone(f,d,o={}){const a=actx();if(!a)return;const t=a.currentTime+(o.delay||0),os=a.createOscillator(),g=a.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);
+ if(o.slide)os.frequency.exponentialRampToValueAtTime(Math.max(30,f*o.slide),t+d);const v=o.vol==null?.15:o.vol;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(o.att||.006));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ os.connect(g);g.connect(o.out||SFXG);os.start(t);os.stop(t+d+.05)}
+let NBUF=null;
+function noise(d,o={}){const a=actx();if(!a)return;if(!NBUF){NBUF=a.createBuffer(1,a.sampleRate,a.sampleRate);const c=NBUF.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+ const t=a.currentTime+(o.delay||0),s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=NBUF;f.type=o.ft||'bandpass';f.frequency.value=o.f||1200;f.Q.value=o.q||1;
+ g.gain.setValueAtTime(o.vol==null?.2:o.vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(SFXG);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
+const SND={
+ click:()=>tone(720,.045,{type:'triangle',vol:.05}),
+ coin:()=>{tone(1318,.07,{type:'square',vol:.04});tone(1976,.16,{type:'square',vol:.04,delay:.06})},
+ lose$:()=>{tone(660,.1,{type:'triangle',vol:.06,slide:.6})},
+ card:()=>{noise(.12,{vol:.12,f:4200,q:.7});tone(990,.06,{type:'sine',vol:.04,delay:.05})},
+ arm:()=>{noise(.22,{vol:.18,f:5200,q:3,ft:'highpass'});tone(1400,.18,{type:'sawtooth',vol:.03,slide:1.6})},
+ hit:()=>{noise(.16,{vol:.3,f:420});tone(180,.22,{type:'sawtooth',vol:.09,slide:.45})},
+ hurt:()=>{noise(.32,{vol:.45,f:240});tone(120,.45,{type:'sawtooth',vol:.18,slide:.3});tone(90,.5,{type:'sine',vol:.25,slide:.5})},
+ block:()=>{tone(523,.18,{type:'triangle',vol:.1});tone(784,.22,{type:'triangle',vol:.06,delay:.03});noise(.07,{vol:.12,f:3500})},
+ shatter:()=>{for(let i=0;i<9;i++){tone(2200+Math.random()*2600,.18+Math.random()*.25,{type:'triangle',vol:.035,delay:i*.025,slide:.7})}noise(.5,{vol:.3,f:6000,q:.6,ft:'highpass'});tone(70,.6,{type:'sine',vol:.3,slide:.5})},
+ bounty:()=>{tone(392,.14,{type:'square',vol:.05});tone(523,.14,{type:'square',vol:.05,delay:.12});tone(784,.3,{type:'square',vol:.05,delay:.24})},
+ hide:()=>{noise(.6,{vol:.12,f:900,q:.4,ft:'lowpass'});tone(330,.6,{type:'sine',vol:.06,slide:1.5})},
+ event:()=>{tone(98,1.4,{type:'sine',vol:.22});tone(147,1.2,{type:'sine',vol:.08,delay:.02});tone(196,1,{type:'triangle',vol:.03,delay:.04})},
+ round:()=>{tone(440,.12,{type:'sine',vol:.05});tone(587,.2,{type:'sine',vol:.05,delay:.1})},
+ unlock:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.35,{type:'triangle',vol:.06,delay:i*.08}))},
+ win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.5,{type:'triangle',vol:.09,delay:i*.12}));tone(1047,1.2,{type:'sine',vol:.06,delay:.5});tone(1319,1.2,{type:'sine',vol:.05,delay:.5})},
+ good:()=>{[523,659,784].forEach((f,i)=>tone(f,.4,{type:'triangle',vol:.07,delay:i*.1}))},
+ lose:()=>{[392,349,311,262].forEach((f,i)=>tone(f,.55,{type:'triangle',vol:.08,delay:i*.18}));tone(65,1.4,{type:'sine',vol:.2,delay:.6})},
+ dice:()=>{for(let i=0;i<5;i++)noise(.04,{vol:.15,f:2500,q:2,delay:i*.07})}
+};
+function sfx(k){if(!OPT().sfx)return;try{SND[k]&&SND[k]()}catch(e){}}
+function buzz(p){if(!OPT().vib||!navigator.vibrate)return;try{navigator.vibrate(p)}catch(e){}}
+/* 背景音樂：低沉的和弦長音＋偶爾的鐘聲（小調五聲音階） */
+let MUS=null;
+function musStart(){const a=actx();if(!a||MUS)return;MUSG=a.createGain();MUSG.gain.value=0;MUSG.connect(a.destination);MUSG.gain.linearRampToValueAtTime(.05,a.currentTime+3);
+ const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=500;lp.connect(MUSG);const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.07;lg.gain.value=260;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+ const oss=[55,82.4,110,130.8].map((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type=i%2?'triangle':'sawtooth';o.frequency.value=f;o.detune.value=(i-1.5)*6;g.gain.value=i<2?.5:.22;o.connect(g);g.connect(lp);o.start();return o});
+ const sc=[440,523.3,587.3,659.3,784,880];const bell=()=>{if(!MUS)return;tone(sc[Math.floor(Math.random()*sc.length)]/(Math.random()<.5?2:1),2.6,{type:'sine',vol:.05,out:MUSG});MUS.t=setTimeout(bell,2600+Math.random()*4200)};
+ MUS={oss:oss.concat([lfo]),t:setTimeout(bell,1800)}}
+function musStop(){if(!MUS)return;const a=ACX,m=MUS;MUS=null;clearTimeout(m.t);try{MUSG.gain.cancelScheduledValues(a.currentTime);MUSG.gain.setValueAtTime(MUSG.gain.value,a.currentTime);MUSG.gain.linearRampToValueAtTime(0,a.currentTime+1);setTimeout(()=>m.oss.forEach(o=>{try{o.stop()}catch(e){}}),1200)}catch(e){}}
+function optToggle(k){const o=OPT();o[k]=o[k]?0:1;storeSave();if(k=='mus'){o.mus?musStart():musStop()}if(k=='sfx'&&o.sfx)sfx('coin');if(k=='vib'&&o.vib)buzz(40);render()}
+function fxSwitch(full){const o=OPT();if(!full)return `<span class="fxsw"><button class="ghost" onclick="optToggle('sfx')" title="音效（更多設定在模式選擇頁）" aria-pressed="${!!o.sfx}">${o.sfx?'🔊':'🔇'}</button></span>`;return `<span class="fxsw"><button class="ghost" onclick="optToggle('sfx')" title="音效" aria-pressed="${!!o.sfx}">${o.sfx?'🔊':'🔇'}</button><button class="ghost" onclick="optToggle('mus')" title="背景音樂" aria-pressed="${!!o.mus}">🎵</button>${'vibrate' in navigator?`<button class="ghost" onclick="optToggle('vib')" title="震動" aria-pressed="${!!o.vib}">📳</button>`:''}</span>`}
+/* 第一次點擊後才能播放聲音（瀏覽器規定）；所有按鈕都有輕微的點擊聲和震動 */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,[role=button],.gc');if(!b||b.disabled)return;actx();if(OPT().mus&&!MUS)musStart();sfx('click');buzz(6)},true);
+/* 畫面特效層 */
+function fxLayer(){let l=document.getElementById('fxl');if(!l){l=document.createElement('div');l.id='fxl';l.setAttribute('aria-hidden','true');document.body.appendChild(l)}return l}
+function fxFloat(txt,cls,anchor,delay){setTimeout(()=>{const l=fxLayer(),d=document.createElement('div');d.className='fxf '+(cls||'');d.textContent=txt;let x=innerWidth/2,y=innerHeight*.42;
+ const el=anchor&&document.querySelector(anchor);if(el){const r=el.getBoundingClientRect();if(r.width){x=r.left+r.width/2;y=r.top+r.height/2}}d.style.left=x+'px';d.style.top=y+'px';l.appendChild(d);setTimeout(()=>d.remove(),1400)},delay||0)}
+function fxShake(){if(RM())return;const a=document.getElementById('app');a.classList.remove('fxshake');void a.offsetWidth;a.classList.add('fxshake');setTimeout(()=>a.classList.remove('fxshake'),500)}
+function fxFlash(cls){const l=fxLayer(),d=document.createElement('div');d.className='fxflash '+cls;l.appendChild(d);setTimeout(()=>d.remove(),700)}
+function fxBanner(txt,cls,delay){setTimeout(()=>{const l=fxLayer(),d=document.createElement('div');d.className='fxban '+(cls||'');d.textContent=txt;l.appendChild(d);setTimeout(()=>d.remove(),1700)},delay||0)}
+/* 玻璃碎裂：淘汰時畫面中央的玻璃片四散 */
+function fxShatter(txt,gold){if(RM()){fxBanner(txt,gold?'gold':'dark');return}const l=fxLayer(),c=document.createElement('canvas'),W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);c.className='fxcv';c.width=W*dpr;c.height=H*dpr;l.appendChild(c);const g=c.getContext('2d');g.scale(dpr,dpr);
+ const lt=(()=>{try{const v=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();const n=parseInt(v.slice(1),16);return((n>>16)+(n>>8&255)+(n&255))/3>128}catch(e){return false}})(),N=gold?70:46,cx=W/2,cy=H*.42,P=[...Array(N)].map(()=>{const a=Math.random()*Math.PI*2,s=(gold?3:5)+Math.random()*(gold?7:9);return{x:gold?Math.random()*W:cx,y:gold?-20-Math.random()*H*.5:cy,vx:gold?(Math.random()-.5)*1.5:Math.cos(a)*s,vy:gold?2+Math.random()*3:Math.sin(a)*s-2,r:Math.random()*6,vr:(Math.random()-.5)*.3,z:6+Math.random()*(gold?10:18),k:[Math.random(),Math.random(),Math.random()]}});
+ const t0=performance.now(),D=gold?2400:1100;(function f(t){const p=(t-t0)/D;g.clearRect(0,0,W,H);if(p>=1){c.remove();return}const al=p<.75?1:1-(p-.75)/.25;
+  P.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=gold?.04:.35;q.r+=q.vr;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.globalAlpha=al;g.beginPath();g.moveTo(-q.z*q.k[0],-q.z);g.lineTo(q.z,q.z*q.k[1]-q.z*.3);g.lineTo(-q.z*.4,q.z*q.k[2]+q.z*.2);g.closePath();
+   g.fillStyle=gold?`hsla(${40+q.k[0]*12},90%,${55+q.k[1]*20}%,.85)`:(lt?`rgba(${40+q.k[0]*40|0},${50+q.k[1]*40|0},70,.55)`:`rgba(${200+q.k[0]*55|0},${215+q.k[1]*40|0},235,.55)`);g.fill();g.strokeStyle=gold?'rgba(255,240,200,.9)':(lt?'rgba(20,25,35,.8)':'rgba(255,255,255,.85)');g.lineWidth=1;g.stroke();g.restore()});requestAnimationFrame(f)})(t0);
+ if(txt)fxBanner(txt,gold?'gold':'dark',gold?200:120)}
+/* 依狀態變化自動播放回饋：玩家回合內的變化 */
+let FXS=null,FXH=0;
+const fxMoney=m=>Math.round((m.res+(m.frac||0))*10)/10;
+function fxSnap(){const m=G&&me&&me();return m?{g:G,r:G.r,ph:G.phase,hp:m.hp,res:fxMoney(m),hand:m.hand.length,tc:(m.tc||[]).length,bty:btyAct().length,hide:m.hideR==G.r}:null}
+function fxAfterRender(){if(UI.screen!='game'||!G){FXS=null;return}const s=fxSnap();if(FXH||!FXS||FXS.g!==G||FXS.r!==s.r){FXS=s;return}
+ const d=Math.round((s.res-FXS.res)*10)/10;if(d>0){sfx('coin');fxFloat('+'+d+' 元','gain','[data-st^="錢"]')}else if(d<0){sfx('lose$');fxFloat(d+' 元','spend','[data-st^="錢"]')}
+ if(s.hand>FXS.hand){sfx('card');fxFloat('+'+(s.hand-FXS.hand)+' 情報','info','[data-st^="分數"]',d?150:0)}
+ if(s.tc>FXS.tc)sfx('card');if(s.bty>FXS.bty){sfx('bounty');buzz([30,40,30])}if(s.hide&&!FXS.hide){sfx('hide');fxFlash('mist')}
+ if(s.hp>FXS.hp){sfx('good');fxFloat('+'+(s.hp-FXS.hp)+' ♥','heal','[data-st^="生命"]')}FXS=s}
+/* 回合結算的回饋：被打中、擋下、淘汰、勝負 */
+function fxRound(pre){if(UI.screen!="game"||window.__NOFX)return;const m=me(),q=[];let t=0;const at=(fn,gap)=>{setTimeout(fn,t);t+=gap||0};
+ const died=G.P.filter((p,i)=>pre[i].al&&!p.alive),meDied=died.includes(m),hurtMe=m.hp<pre[0].hp,blk=(m.blk||0)-pre[0].blk,others=G.P.filter((p,i)=>p!==m&&p.hp<pre[i].hp&&p.alive).length;
+ if(hurtMe&&!meDied)at(()=>{sfx('hurt');fxShake();fxFlash('red');buzz([90,40,90]);fxFloat('−'+(pre[0].hp-m.hp)+' ♥','hurt','[data-st^="生命"]')},450);
+ if(blk>0)at(()=>{sfx('block');buzz(25);fxFloat('🛡 擋下 '+blk+' 次','block','[data-st^="生命"]')},400);
+ if(others&&!hurtMe)at(()=>sfx('hit'),300);
+ const dm=Math.round((fxMoney(m)-pre[0].res)*10)/10;if(dm)at(()=>{sfx(dm>0?'coin':'lose$');fxFloat((dm>0?'+':'')+dm+' 元',dm>0?'gain':'spend','[data-st^="錢"]')},250);
+ died.forEach(p=>at(()=>{sfx('shatter');buzz(p===m?[200,80,300]:[60,30,60]);fxShatter(p===m?'你被淘汰了':p.n+' 被淘汰')},1000));
+ if(G.phase=='over'){const rk=G.P.slice().sort((x,y)=>vp(y)-vp(x)||y.res-x.res||y.cred-x.cred),r=rk.indexOf(m)+1;
+  at(()=>{if(r==1){sfx('win');buzz([60,50,60,50,220]);fxShatter('🏆 第 1 名',1)}else if(r<=3){sfx('good');buzz(80);fxBanner('第 '+r+' 名','gold')}else{sfx('lose');buzz(200);fxBanner('第 '+r+' 名','dark')}},200);
+  if((G.newRoles||[]).length||(G.newAch||[]).length)at(()=>{sfx('unlock');buzz([30,30,30])},1400)}
+ else{if(((G.evs&&G.evs[G.r-1])||[]).length)at(()=>sfx('event'),300);else at(()=>sfx('round'),200);if(G.gang&&G.gang.n)at(()=>{sfx('bounty');buzz([80,60,80,60,80]);fxBanner(Math.floor(aiLv())>=8?`☠ ${G.gang.n} 名 AI 結盟集火你`:'⚠ 有 AI 串通好要對付你','dark')},900)}}
+const __finish0=finish;finish=function(){const pre=G.P.map(p=>({hp:p.hp,res:fxMoney(p),al:p.alive,blk:p.blk||0}));FXH=1;try{__finish0.apply(this,arguments)}finally{FXH=0}try{fxRound(pre)}catch(e){}FXS=fxSnap()};
+const __render0=render;render=function(){__render0.apply(this,arguments);try{fxAfterRender()}catch(e){}};
+const __atk0=typeof atk=='function'?atk:null;if(__atk0)atk=function(){sfx('arm');buzz(20);return __atk0.apply(this,arguments)};
+const __start0=startGame;startGame=function(){FXS=null;const r=__start0.apply(this,arguments);setTimeout(()=>{sfx('event');buzz(30)},150);return r};
+
+/* ===== 每日挑戰：每天所有人拿到同一組身分和同一套事件；難度是分數的權重 ===== */
+const DAILY_DIFF=[{n:'簡單',lv:1,w:1},{n:'普通',lv:3,w:1.2},{n:'困難',lv:5,w:1.5},{n:'地獄',lv:8,w:2}];
+const DAILY_RANK=[8,4,2,0,0,0];   // 名次獎勵：第 1 名 +8、第 2 名 +4、第 3 名 +2
+const dayKey=(t)=>{const d=t?new Date(t):new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+function seedRng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+ let a=h>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dailySetup(key){const r=seedRng('blackbox-daily-'+key),sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const gk=sh(Object.keys(GL)).slice(0,K.GOALS_PER_GAME),gi=gk.indexOf('guard'),gt=gi<0?null:(()=>{const c=[0,1,2,3,4,5].filter(i=>i!=gi);return c[Math.floor(r()*c.length)]})();
+ let deck=[];const evs=[];for(let k=1;k<=K.ROUNDS;k++){const u=r(),n=u<EV_N[0]?0:u<EV_N[0]+EV_N[1]?1:2,pick=[];
+  for(let j=0;j<n;j++){if(!deck.length)deck=sh(Object.keys(EVS));const i=deck.findIndex(e=>!pick.includes(e)&&!pick.includes(EVS[e].x));if(i<0)break;pick.push(deck.splice(i,1)[0])}evs.push(pick)}
+ return{key,gk,gt,evs}}
+const dailyToday=()=>dailySetup(dayKey());
+const dailyRec=k=>(SAVE.daily||(SAVE.daily={}))[k||dayKey()];
+const dailyScore=(v,rank,d)=>Math.round((v+DAILY_RANK[rank-1])*DAILY_DIFF[d].w*10)/10;
+function startDaily(d){UI.share=null;const D=dailyToday();UI.mode='每日';UI.daily={...D,d};UI.achm=null;UI.fb=null;init();UI.reveal=1;UI.tab='act';UI.goalOpen=false;UI.openGoal=null;UI.otab='vp';UI.screen='game';render()}
+function dailyRecord(){const m=me(),rk=G.P.slice().sort((x,y)=>vp(y)-vp(x)||y.res-x.res||y.cred-x.cred),rank=rk.indexOf(m)+1,v=vp(m),ok=gok(m),S=SAVE,d=UI.daily.d,sc=dailyScore(v,rank,d);
+ S.daily=S.daily||{};const R0=S.daily[UI.daily.key]||(S.daily[UI.daily.key]={tries:0,best:null,first:null});R0.tries++;const res={sc,vp:v,rank,d,goal:m.goal,ok:ok?1:0,t:Date.now()};if(!R0.first)R0.first=res;const nb=!R0.best||sc>R0.best.sc;if(nb)R0.best=res;
+ G.dres={...res,nb,tries:R0.tries};G.newAch=[];G.newRoles=[];G.aiFrom=DAILY_DIFF[d].lv;G.aiStep=0;lrnUpdate(m);
+ const ks=Object.keys(S.daily).sort();while(ks.length>60)delete S.daily[ks.shift()];
+ S.hist.unshift({d:Date.now(),mode:'每日',goal:m.goal,ok,rank,vp:v,alive:m.alive?1:0,res:m.res,ach:[],ail:G.aiFrom,daily:{key:UI.daily.key,d,sc},rk:rk.map(p=>[p.n,p.sty,p.goal,gok(p)?1:0,vp(p),p.alive?1:0]),rounds:G.rounds});
+ S.hist.length=Math.min(S.hist.length,HIST_MAX);storeSave();
+ if(lbOn()){const key=UI.daily.key;G.lbPos=null;G.lbState='send';lbSend({date:key,...res}).then(j=>{if(!j)throw 0;return lbFetch(key)}).then(j=>{G.lbPos=j.me;G.lbTotal=j.total;G.lbState='ok';render()}).catch(()=>{G.lbState='err';render()})}}
+function dailyStreak(){let n=0,t=Date.now();while(dailyRec(dayKey(t))){n++;t-=864e5}return n}
+function dailyCard(){const D=dailyToday(),me0=D.gk[0],rec=dailyRec(),st=dailyStreak();
+ return `<section class="mode daily"><div class="dh">${artImg(me0,'dthumb')}<div><h2>每日挑戰 <small>${D.key}</small></h2><p>今天所有人都是 <b>${GL[me0][0]}</b>，對手身分和 ${K.ROUNDS} 回合的事件也全部固定。${!roleOpen(me0)?'<br><small>這個角色你還沒解鎖，今天可以先體驗。</small>':''}</p>
+  <p class="hint">每日分數 =（VP ＋ 名次獎勵）× 難度權重　名次獎勵：第 1 名 +8、第 2 名 +4、第 3 名 +2</p></div></div>
+  <div class="dd">${DAILY_DIFF.map((x,i)=>`<button onclick="startDaily(${i})"><b>${x.n}</b><small>AI Lv.${x.lv}</small><span>× ${x.w}</span></button>`).join('')}</div>
+  <p class="hint">${rec?`今天已挑戰 ${rec.tries} 次｜最佳 <b>${rec.best.sc}</b> 分（${DAILY_DIFF[rec.best.d].n}、第 ${rec.best.rank} 名、${rec.best.vp} VP）`:'今天還沒挑戰'}${st>1?`｜連續 ${st} 天`:''}　<small>不影響 AI 強度和成就</small></p><div class="dl"><button class="ghost" onclick="lbOpen()">🏆 排行榜</button><label class="hint">暱稱 <input class="nick" maxlength="12" value="${lbEsc(lbNick())}" onchange="lbSetNick(this.value)" onclick="event.stopPropagation()"></label></div></section>`}
+function dailyResultHTML(){const r=G.dres;if(!r)return'';const x=DAILY_DIFF[r.d];
+ return `<div class="dres"><p><b>📅 每日挑戰 ${UI.daily.key}</b>　${x.n}（× ${x.w}）</p><p class="big">（${r.vp} VP ＋ 名次 ${DAILY_RANK[r.rank-1]}）× ${x.w} ＝ <b>${r.sc}</b> 分 ${r.nb?'<span class="nb">今日新紀錄！</span>':''}</p>
+  <p class="hint">今天第 ${r.tries} 次挑戰｜今日最佳 ${dailyRec(UI.daily.key).best.sc} 分</p>${lbOn()?`<p class="lbp">🏆 ${G.lbState=='ok'&&G.lbPos?`排行榜第 ${G.lbPos.pos} 名 / ${G.lbTotal} 人（以你今天最高分計）`:G.lbState=='err'?'成績暫時上傳失敗，下次連線時會自動補傳':'上傳成績中…'}</p>`:''}<div class="opts"><button class="primary" onclick="dailyShare()">分享成績</button><button class="ghost" onclick="lbOpen('${UI.daily.key}')">🏆 排行榜</button><button class="ghost" onclick="startDaily(${r.d})">同難度再挑戰</button></div></div>`}
+function dailyShareText(){const r=G.dres,x=DAILY_DIFF[r.d],bar=['🟥','🟧','🟨','🟩','🟦','⬜'][r.rank-1];
+ return `黑箱協議｜每日挑戰 ${UI.daily.key}\n${x.n} ×${x.w}｜${GL[r.goal][0]}｜第 ${r.rank} 名 ${bar}\n${r.vp} VP → ${r.sc} 分${r.ok?'（達成目標）':''}${G.lbPos?`｜排行榜第 ${G.lbPos.pos} / ${G.lbTotal}`:''}\nhttps://wells50209-oss.github.io/blackbox-protocol/`}
+/* 分享：開一個分享視窗，裡面有文字（可手動選取複製）＋系統分享／複製／LINE／X／Facebook，任何環境都至少能手動複製 */
+const SHARE_URL='https://wells50209-oss.github.io/blackbox-protocol/';
+function dailyShare(){UI.share={text:dailyShareText(),msg:''};render();setTimeout(()=>{const t=document.querySelector('.shtxt');if(t){t.focus();t.select()}},60)}
+function shareClose(){UI.share=null;render()}
+async function shareNative(){try{await navigator.share({text:UI.share.text});UI.share.msg='已開啟分享'}catch(e){if(e&&e.name=='AbortError')return;UI.share.msg='這個瀏覽器不能直接分享，請改用「複製」'}render()}
+async function shareCopy(){const t=UI.share.text;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+ if(!ok){try{const a=document.querySelector('.shtxt');a.focus();a.select();a.setSelectionRange(0,t.length);ok=document.execCommand('copy')}catch(e){}}
+ UI.share.msg=ok?'✓ 已複製，可以貼到 LINE、IG 或任何地方':'這裡不允許自動複製，請長按上面的文字手動複製';render();if(ok)try{sfx('coin');buzz(20)}catch(e){}}
+function shareHTML(){const S=UI.share;if(!S)return'';const t=encodeURIComponent(S.text),u=encodeURIComponent(SHARE_URL);
+ return `<div class="modal" role="dialog" aria-modal="true" aria-label="分享成績" onclick="if(event.target==this)shareClose()"><div class="dialog shd"><h2>分享成績</h2>
+  <textarea class="shtxt" readonly rows="5" onfocus="this.select()">${lbEsc(S.text)}</textarea>
+  <div class="shbtns">${navigator.share?'<button class="primary" onclick="shareNative()">📤 分享到…</button>':''}<button class="${navigator.share?'ghost':'primary'}" onclick="shareCopy()">📋 複製文字</button>
+   <a class="btn ghost" href="https://line.me/R/share?text=${t}" target="_blank" rel="noopener">LINE</a><a class="btn ghost" href="https://twitter.com/intent/tweet?text=${t}" target="_blank" rel="noopener">X</a><a class="btn ghost" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a></div>
+  ${S.msg?`<p class="hint shmsg">${S.msg}</p>`:''}<div class="foot"><span></span><button class="ghost" onclick="shareClose()">關閉</button></div></div></div>`}
+
+/* ===== 每日挑戰排行榜（Google 試算表＋Apps Script 當免費後端）=====
+   把 Apps Script 部署後的「網頁應用程式網址」貼在下面引號裡，排行榜就會開啟；留空時只記錄在自己的裝置。 */
+const LB_URL = '';
+const LB_MAX_SCORE = 160;   // 合理的最高每日分數（防止明顯作弊的分數）
+const lbOn=()=>!!LB_URL;
+function lbUid(){const S=SAVE;if(!S.uid){S.uid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);storeSave()}return S.uid}
+const lbNickClean=s=>String(s||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
+function lbNick(){const S=SAVE;if(!S.nick)S.nick='玩家'+lbUid().slice(-4).toUpperCase();return S.nick}
+function lbSetNick(v){const n=lbNickClean(v);if(n.length>=2){SAVE.nick=n;storeSave()}render()}
+const lbEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+async function lbSend(entry){if(!lbOn())return null;const S=SAVE;S.lbq=S.lbq||[];
+ const body={act:'submit',date:entry.date,uid:lbUid(),nick:lbNick(),score:entry.sc,vp:entry.vp,rank:entry.rank,diff:entry.d,goal:entry.goal,ver:GAME_VERSION};
+ try{const r=await fetch(LB_URL,{method:'POST',body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw Error(j.err||'fail');return j}
+ catch(e){if(!S.lbq.some(x=>x.date==body.date&&x.score>=body.score)){S.lbq.push(body);S.lbq=S.lbq.slice(-10);storeSave()}return null}}
+async function lbFlush(){if(!lbOn()||!navigator.onLine)return;const S=SAVE,q=(S.lbq||[]).slice();if(!q.length)return;S.lbq=[];storeSave();
+ for(const b of q){try{const r=await fetch(LB_URL,{method:'POST',body:JSON.stringify({...b,nick:lbNick()})});const j=await r.json();if(!j.ok)throw 0}catch(e){S.lbq.push(b)}}storeSave()}
+async function lbFetch(date){const u=LB_URL+(LB_URL.includes('?')?'&':'?')+'act=top&date='+encodeURIComponent(date)+'&uid='+encodeURIComponent(lbUid());const r=await fetch(u);const j=await r.json();if(!j.ok)throw Error(j.err||'fail');return j}
+function lbOpen(date){UI.lb={date:date||dayKey(),state:'loading',rows:[],me:null,total:0,msg:''};render();if(!lbOn()){UI.lb.state='off';render();return}
+ lbFlush().finally(()=>lbFetch(UI.lb.date).then(j=>{if(!UI.lb)return;Object.assign(UI.lb,{state:'ok',rows:j.rows||[],me:j.me||null,total:j.total||0});render()}).catch(()=>{if(!UI.lb)return;UI.lb.state='err';render()}))}
+function lbClose(){UI.lb=null;render()}
+function lbShift(n){const d=new Date(UI.lb.date+'T12:00:00');d.setDate(d.getDate()+n);if(dayKey(d)>dayKey())return;lbOpen(dayKey(d))}
+function lbHTML(){const L=UI.lb;if(!L)return'';const uid=SAVE.uid,today=L.date==dayKey(),role=GL[dailySetup(L.date).gk[0]][0];
+ const body=L.state=='off'?'<p class="hint">排行榜還沒開啟（作者尚未設定）。你的成績已經記錄在這台裝置上。</p>'
+  :L.state=='loading'?'<p class="hint">讀取中…</p>':L.state=='err'?'<p class="hint">連不上排行榜，請檢查網路後再試一次。</p>'
+  :!L.rows.length?'<p class="hint">這一天還沒有人上榜。</p>'
+  :`<table class="rank lbt"><thead><tr><th>名次</th><th>玩家</th><th>難度</th><th class="num">VP</th><th class="num">每日分數</th></tr></thead><tbody>${L.rows.map((r,i)=>`<tr class="${r.uid==uid?'me':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${lbEsc(r.nick)}${r.uid==uid?'（你）':''}<small>遊戲第 ${r.rank} 名${r.tries>1?`・挑戰 ${r.tries} 次`:''}</small></td><td>${(DAILY_DIFF[r.diff]||{}).n||''}</td><td class="num">${r.vp}</td><td class="num"><b>${r.score}</b></td></tr>`).join('')}</tbody></table>
+   ${L.me&&!L.rows.some(r=>r.uid==uid)?`<p class="hint">你目前第 ${L.me.pos} 名（${L.me.score} 分）</p>`:''}<p class="hint">共 ${L.total} 人上榜，每人只算當天最高分</p>`;
+ return `<div class="modal" role="dialog" aria-modal="true" aria-label="每日挑戰排行榜" onclick="if(event.target==this)lbClose()"><div class="dialog scroll lbd"><h2>🏆 每日挑戰排行榜</h2>
+  <div class="lbnav"><button class="ghost" onclick="lbShift(-1)">‹ 前一天</button><b>${L.date}${today?'（今天）':''}</b><button class="ghost" onclick="lbShift(1)" ${today?'disabled':''}>後一天 ›</button></div>
+  <p class="hint">當天身分：${role}</p>${body}
+  <div class="foot"><label class="hint">暱稱 <input class="nick" maxlength="12" value="${lbEsc(lbNick())}" onchange="lbSetNick(this.value)"></label><button class="primary" onclick="lbClose()">關閉</button></div></div></div>`}
+
+setTimeout(()=>{try{lbFlush()}catch(e){}},3000);
 const UI={screen:'guide',gtab:'tips',tab:'act',rtab:'players',goalOpen:false,openGoal:null,fb:null,inst:null,mode:'隨機'};
-function aiBadge(){return UI.mode=='教學'?'':`AI ${AI_LV_NAMES[Math.floor(aiLv())]}`}
+function aiBadge(){return UI.mode=='教學'?'':UI.mode=='每日'&&UI.daily?`每日挑戰・${DAILY_DIFF[UI.daily.d].n}`:`AI ${AI_LV_NAMES[Math.floor(aiLv())]}`}
 function startGame(pick){UI.mode=pick?'選擇':'隨機';UI.achm=null;UI.fb=null;init(pick);UI.reveal=1;UI.tab='act';UI.goalOpen=false;UI.openGoal=null;UI.otab='vp';UI.screen='game';render()}
 function toggleGoal(k){UI.openGoal=UI.openGoal==k?null:k;render()}
 function goalCards(pickMode){poolGV();const ks=Object.keys(GL).sort((a,b)=>roleOpen(b)-roleOpen(a));return `<p class="hint">已解鎖角色 ${openRoles().length} / ${ks.length}${openRoles().length<ks.length?'：取得特定成就就能解鎖更多角色':''}</p><div class="goals">${ks.map(k=>{const open=UI.openGoal==k,lk=!roleOpen(k);return `<article class="gc ${open?'open':''}${lk?' locked':''}"><button class="gch" aria-expanded="${open}" onclick="toggleGoal('${k}')"><span class="gcn">${artImg(k,'gthumb')}<b>${lk?'🔒 ':''}${GL[k][0]}</b> <small>${GTYPE[k]||''}</small></span><small>${k=='dbl'?K.DBL_EACH+' VP／次':(GV[k]||8)+' VP'}　${open?'收合':'點開看能力'}</small></button>${open?`<div class="gcb">${artImg(k,'gart')}<p>${GL[k][1]}</p>${lk?`<p class="lockt">${lockTxt(k)}</p>`:pickMode?`<button class="primary" onclick="startGame('${k}')">以「${GL[k][0]}」開始遊戲</button>`:''}</div>`:''}</article>`}).join('')}</div>`}
-function modeHTML(){return `<div class="intro"><header><h1>黑箱協議</h1><span class="rd">選擇模式</span></header>
- <p class="ailv">AI 強度：<b>${aiLvName(SAVE.ail||0)}</b>　<span class="d">${SAVE.aiAuto?'自動調整：贏越多，AI 越會盯上你和領先者；Lv.3 起 AI 開局多 1～6 元；Lv.6 起 AI 更敢指認，Lv.7 起 AI 結盟共享情報':'已固定，不會自動調整'}</span>　<button class="ghost" onclick="aiAutoToggle()">${SAVE.aiAuto?'固定強度':'改回自動'}</button> <select onchange="aiLvSet(this.value)" title="直接選擇 AI 強度">${AI_LV_NAMES.map((n,i)=>`<option value="${i}"${Math.floor(SAVE.ail||0)==i?' selected':''}>Lv.${i} ${n}</option>`).join('')}</select></p><div class="modes"><button class="mode tut" onclick="startTutorial()"><h2>新手教學${SAVE.games?'':'<span class="new">第一次玩建議先玩</span>'}</h2><p>用「獵殺者」玩一局，前 3 回合一步一步教你賺錢、情報、防禦、交易、攻擊和計分，之後自由遊玩。</p><small>不列入成就與歷史紀錄</small></button><button class="mode" onclick="startGame(null)"><h2>隨機模式</h2><p>系統從已解鎖的 ${openRoles().length} 種隱藏目標中隨機抽一個給你，其餘 5 名 AI 各抽一個，不會重複。</p><small>適合想體驗「拿到什麼就打什麼」的你</small></button>
+function modeHTML(){return `<div class="intro"><header><h1>黑箱協議</h1><span class="rd">選擇模式</span>${fxSwitch(1)}</header>
+ <p class="ailv">AI 強度：<b>${aiLvName(SAVE.ail||0)}</b>　<span class="d">${SAVE.aiAuto?'自動調整：贏越多，AI 越會盯上你和領先者；Lv.3 起 AI 開局多 1～6 元；Lv.6 起 AI 更敢指認，Lv.7 起 AI 結盟共享情報':'已固定，不會自動調整'}</span>　<button class="ghost" onclick="aiAutoToggle()">${SAVE.aiAuto?'固定強度':'改回自動'}</button> <select onchange="aiLvSet(this.value)" title="直接選擇 AI 強度">${AI_LV_NAMES.map((n,i)=>`<option value="${i}"${Math.floor(SAVE.ail||0)==i?' selected':''}>Lv.${i} ${n}</option>`).join('')}</select></p><div class="modes">${dailyCard()}<button class="mode tut" onclick="startTutorial()"><h2>新手教學${SAVE.games?'':'<span class="new">第一次玩建議先玩</span>'}</h2><p>用「獵殺者」玩一局，前 3 回合一步一步教你賺錢、情報、防禦、交易、攻擊和計分，之後自由遊玩。</p><small>不列入成就與歷史紀錄</small></button><button class="mode" onclick="startGame(null)"><h2>隨機模式</h2><p>系統從已解鎖的 ${openRoles().length} 種隱藏目標中隨機抽一個給你，其餘 5 名 AI 各抽一個，不會重複。</p><small>適合想體驗「拿到什麼就打什麼」的你</small></button>
  <button class="mode" onclick="UI.openGoal=null;go('pick')"><h2>選擇模式</h2><p>你自己挑選隱藏目標；其餘 5 名 AI 從剩下已解鎖的 ${openRoles().length-1} 種中隨機抽 5 種。</p><small>適合想練習特定目標的你</small></button></div>
- <div class="foot"><button class="ghost" onclick="go('story')">返回故事</button><span>${installKind()?'<button class="ghost" onclick="instOpen()">安裝</button> ':''}<button class="ghost" onclick="openRecords('ach','mode')">成就與紀錄</button> <button class="ghost" onclick="go('guide')">看說明</button></span></div></div>${instHTML()}`}
+ <div class="foot"><button class="ghost" onclick="go('story')">返回故事</button><span>${installKind()?'<button class="ghost" onclick="instOpen()">安裝</button> ':''}<button class="ghost" onclick="openRecords('ach','mode')">成就與紀錄</button> <button class="ghost" onclick="go('guide')">看說明</button></span></div></div>${instHTML()}${lbHTML()}`}
 function pickHTML(){return `<div class="intro"><header class="stack"><h1>選擇你的隱藏目標</h1><span class="rd">點一下目標，看它的能力與達成條件</span></header>
  <div class="sheet scroll">${goalCards(true)}</div>
  <div class="foot"><button class="ghost" onclick="go('mode')">返回模式選擇</button><button class="ghost" onclick="startGame(null)">改用隨機模式</button></div></div>`}
 function go(x){UI.screen=x;render()}function gtab(x){UI.gtab=x;UI.openGoal=null;render()}function setTab(t){UI.tab=t;if(t!='act')UI.rtab=t;render()}
 const GTYPE={hunter:'戰鬥',avenge:'戰鬥',gamble:'戰鬥',tough:'戰鬥',cap:'經濟',merch:'經濟',hermit:'經濟',speculator:'經濟',manip:'操控',dbl:'操控',honor:'操控',obs:'情報',broker:'情報',explorer:'情報',smuggler:'情報',strategist:'支援',guard:'支援'};
 function guideHTML(){
- const tips=[`怎麼贏：${K.ROUNDS} 回合後分數（VP）最高的人獲勝。最大的分數來源是完成你的隱藏目標，其次是活到最後（5 分）。遊戲中點「分數」可以隨時看自己幾分。`,'開局先讀你的隱藏目標和進度，決定這局走戰鬥、經濟、操控還是情報路線。','防禦只保護當回合。猜中「本回合誰會攻擊你」，他真的打來時防禦再 +1。','風險星級是系統估計，不是答案。搭配「行為異常」一起判斷；用「觀察」看穿對方身分更可靠。','承諾交易能換錢；期滿守約信用 +1，背叛會被對方記仇。',`錢可以：賺錢 +2、買 100% 正確的情報、備戰、發動技能、打黑市卡；被打中會被搶 ${K.ATK_STEAL} 元；結算每 ${K.RES_PER_VP} 元 = 1 分（最多 ${K.MONEY_VP_CAP} 分，賭徒沒有上限）。`,'賺錢固定 +2 元（景氣繁榮 +3、經濟蕭條 +1），沒有其他限制。','結算時手上每張情報卡值 '+K.INFO_VP+' VP，別輕易把情報賣光。',`每人 ${K.HP_MAX} 點生命，被打中扣 1。第 ${K.KILL_FROM} 回合起生命歸零就淘汰；生命低時多按幾次防禦，防禦可以連加。`];
+ const tips=[`怎麼贏：${K.ROUNDS} 回合後分數（VP）最高的人獲勝。最大的分數來源是完成你的隱藏目標，其次是活到最後（5 分）。遊戲中點「分數」可以隨時看自己幾分。`,'開局先讀你的隱藏目標和進度，決定這局走戰鬥、經濟、操控還是情報路線。','防禦會變成護盾：這回合沒人打你，最多 2 層會留到下回合；擋下攻擊時，對方備戰的錢歸你。','情報是有星級的身分線索（★3 60%、★4 80%、★5 100% 可信）；同一個人的線索越多，越能推出他的身分，「觀察」可以直接排除不可能的身分。','承諾交易能換錢；期滿守約信用 +1，信用 ≥8 的人承諾不能被拒絕；背叛會被對方記仇。',`錢可以：賺錢 +2、買 100% 正確的情報、備戰、發動技能、打黑市卡；被打中會被搶 ${K.ATK_STEAL} 元；結算每 ${K.RES_PER_VP} 元 = 1 分（最多 ${K.MONEY_VP_CAP} 分，賭徒沒有上限）。`,'賺錢固定 +2 元（景氣繁榮 +3、經濟蕭條 +1），沒有其他限制。','結算時手上每張情報卡值 '+K.INFO_VP+' VP，別輕易把情報賣光。',`每人 ${K.HP_MAX} 點生命，被打中扣 1。第 ${K.KILL_FROM} 回合起生命歸零就淘汰；生命低時多按幾次防禦，防禦可以連加。`];
  const body={
   tips:`<ol class="tips">${tips.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('')}</ol>`,
-  rules:`<section class="winbox"><h3>怎麼贏</h3><p>${K.ROUNDS} 回合結束時，<b>分數（VP）最高的人獲勝</b>。分數這樣算：</p>
+  rules:`${rulesViz()}<details class="rvmore"><summary>完整文字規則</summary><section class="winbox"><h3>怎麼贏</h3><p>${K.ROUNDS} 回合結束時，<b>分數（VP）最高的人獲勝</b>。分數這樣算：</p>
    <table class="vpt"><tbody><tr><td>完成隱藏目標</td><td class="num">約 5～11</td><td>最大來源，每種目標不同</td></tr><tr><td>活到最後</td><td class="num">5</td><td>被淘汰就沒有</td></tr><tr><td>錢</td><td class="num">每 ${K.RES_PER_VP} 個 1</td><td>例如 10 元 = 2 分；錢也是錢，花掉就不算分</td></tr><tr><td>擊殺</td><td class="num">每人 ${K.KILL_VP}</td><td>淘汰一名玩家</td></tr><tr><td>指認</td><td class="num">押注 × ${K.ACC_VP}</td><td>最後一回合押錢指認身分，猜對才有</td></tr><tr><td>情報</td><td class="num">每張 ${K.INFO_VP}</td><td>結算時手上的情報卡</td></tr></tbody></table>
    <p class="hint">最後四捨五入。平手時比錢，再比信用。</p></section>
    <div class="rulegrid">
    <section><h3>回合</h3><ul><li>共 ${K.ROUNDS} 回合，每回合 3 AP</li><li>每回合隨機發生 0～2 個事件，會改變當回合的規則</li><li>你行動後，AI 同時行動，最後一起結算攻擊</li></ul></section>
-   <section><h3>行動</h3><ul><li>賺錢（1 AP）：+2 元</li><li>探索（1 AP）：取得 1 張情報</li><li>觀察（1 AP）：排除對方 ${K.OBS_ELIM} 種不可能的身分，結果會保留，觀察 3 次就能確定他是誰</li><li>交易（1 AP）：買情報（付 1 元，100% 正確）或承諾交易</li><li>防禦（1 AP）：本回合防禦 +${K.DEFEND_BONUS}，可以連按</li><li>攻擊（2 AP）：可花錢備戰，每 1 元攻擊 +1（最多 +${K.BOOST_MAX}）</li></ul></section>
+   <section><h3>行動</h3><ul><li>賺錢（1 AP）：+2 元</li><li>探索（1 AP）：取得 1 張情報</li><li>觀察（1 AP）：排除對方 ${K.OBS_ELIM} 種不可能的身分，結果會保留，觀察 3 次就能確定他是誰</li><li>交易（1 AP）：買情報（付 1 元，100% 正確）或承諾交易</li><li>防禦（1 AP）：護盾 +${K.DEFEND_BONUS}，可以連按；這回合沒人打你，最多 ${K.DEF_KEEP} 層護盾會留到下回合（一直留到有人打你為止）</li><li>攻擊（2 AP）：可花錢備戰，每 1 元攻擊 +1（最多 +${K.BOOST_MAX}）；被擋下時，備戰的錢歸對方；每回合最多攻擊 2 次（獵殺者 3 次），而且你下回合少 ${K.ATK_FAIL_PEN} AP</li></ul></section>
    <section><h3>隨機事件</h3><ul><li>每回合隨機發生 0～2 件（同回合不會出現互相衝突的事件），回合開始時公布；戰報會預告下一回合</li>${Object.values(EVS).map(e=>`<li><b>${e.n}</b>：${e.d}</li>`).join('')}<li>規則：第 ${K.KILL_FROM} 回合起，生命歸零就會被淘汰</li></ul></section>
    <section><h3>戰術卡</h3><ul><li>每回合開始抽 2 張，選 1 張留下；手牌最多 ${TC_HAND} 張（滿了就不抽）</li><li>每回合最多打出 1 張，不耗 AP；別人看不到你的手牌</li>${Object.values(TCARDS).map(c=>`<li><b>${c.n}</b>：${c.d}</li>`).join('')}</ul></section>
    <section><h3>生命與戰鬥</h3><ul><li>每人 ${K.HP_MAX} 點生命（♥）。被打中扣 1 點，歸零就淘汰（第 ${K.KILL_FROM} 回合起；之前最少留 1 點）</li><li>攻擊值 ${K.ATK_BASE}＋備戰；防禦值 ${K.DEF_BASE}＋防禦次數</li><li>攻擊值 ≥ 防禦值就打中，並搶走對方 ${K.ATK_STEAL} 元</li><li>錢可以：賺錢 +2、買 100% 正確的情報、備戰、發動技能、打黑市卡；被打中會被搶 ${K.ATK_STEAL} 元；結算每 ${K.RES_PER_VP} 元 = 1 分（最多 ${K.MONEY_VP_CAP} 分，賭徒沒有上限）</li>${K.ATK_FAIL_PEN?`<li>攻擊失敗，下回合 AP −${K.ATK_FAIL_PEN}</li>`:'<li>攻擊失敗沒有額外懲罰，只是浪費了 AP</li>'}</ul></section>
-   </div>`,
+   </div></details>`,
   goals:`<p class="hint" style="margin-bottom:8px">共 ${Object.keys(GL).length} 種隱藏目標，每局 6 種。點一下目標才會顯示它的能力與達成條件。</p>${goalCards(false)}`};
  return `<div class="intro"><header><h1>黑箱協議</h1><span class="rd">開始之前</span></header>
   <div class="seg" role="tablist">${[['tips','遊戲小建議'],['rules','遊戲規則'],['goals','隱藏目標能力']].map(([k,n])=>`<button aria-pressed="${UI.gtab==k}" onclick="gtab('${k}')">${n}</button>`).join('')}</div>
@@ -893,14 +1153,14 @@ function _render(){const m=me(),a=document.getElementById('app');
  if(UI.screen=='guide'){a.innerHTML=guideHTML();return}if(UI.screen=='mode'){a.innerHTML=modeHTML();return}if(UI.screen=='records'){a.innerHTML=recordsHTML();return}if(UI.screen=='pick'){a.innerHTML=pickHTML();return}if(UI.screen=='story'){a.innerHTML=storyHTML();return}
  const track=`<ol class="track" aria-label="回合進度">${EV.map((e,i)=>`<li class="${i+1<G.r?'done':i+1==G.r?'now':''}" title="第${i+1}回合：${i+1<=G.r?evName(i+1):'？'}">${i+1}</li>`).join('')}</ol>`;
  if(G.phase=='over'){const rk=G.P.slice().sort((x,y)=>vp(y)-vp(x)||y.res-x.res||y.cred-x.cred),pn=m.predN,na=G.newAch||[],ot=UI.otab||'vp';
-  const vpTab=`${(G.newRoles||[]).length?`<p class="newach newrole">🔓 新角色解鎖：${G.newRoles.map(k=>GL[k][0]).join('、')}（詳見「賽後回顧」）</p>`:''}${UI.mode!='教學'&&G.aiStep?`<p class="newach">${G.aiStep>0?`你上手得很快！下一局 AI 強度提升為「${aiLvName(SAVE.ail)}」`:`下一局 AI 強度調整為「${aiLvName(SAVE.ail)}」`}</p>`:''}<p class="hint" style="margin-bottom:6px">分數 = 存活 + 錢 + 隱藏目標 + 擊殺 + 指認 + 情報（四捨五入）</p><table class="vpt all"><thead><tr><th>玩家</th><th>存活</th><th>錢</th><th>目標</th><th>擊殺</th><th>其他</th><th class="num">合計</th></tr></thead><tbody>${rk.map(p=>{const v=vpParts(p);return `<tr class="${p.i?'':'me'}"><td>${p.n}<small>${GL[p.goal][0]}${gok(p)?' ✔':''}</small></td><td>${fmtV(v[0][1])}</td><td>${fmtV(v[1][1])}</td><td>${fmtV(v[2][1])}</td><td>${fmtV(v[3][1])}</td><td>${fmtV(v.slice(4).reduce((a,x)=>a+x[1],0))}</td><td class="num"><b>${vp(p)}</b></td></tr>`}).join('')}</tbody></table>
+  const vpTab=`${UI.mode=='每日'?dailyResultHTML():''}${(G.newRoles||[]).length?`<p class="newach newrole">🔓 新角色解鎖：${G.newRoles.map(k=>GL[k][0]).join('、')}（詳見「賽後回顧」）</p>`:''}${UI.mode!='教學'&&G.aiStep?`<p class="newach">${G.aiStep>0?`你上手得很快！下一局 AI 強度提升為「${aiLvName(SAVE.ail)}」`:`下一局 AI 強度調整為「${aiLvName(SAVE.ail)}」`}</p>`:''}<p class="hint" style="margin-bottom:6px">分數 = 存活 + 錢 + 隱藏目標 + 擊殺 + 指認 + 情報（四捨五入）</p><table class="vpt all"><thead><tr><th>玩家</th><th>存活</th><th>錢</th><th>目標</th><th>擊殺</th><th>其他</th><th class="num">合計</th></tr></thead><tbody>${rk.map(p=>{const v=vpParts(p);return `<tr class="${p.i?'':'me'}"><td>${p.n}<small>${GL[p.goal][0]}${gok(p)?' ✔':''}</small></td><td>${fmtV(v[0][1])}</td><td>${fmtV(v[1][1])}</td><td>${fmtV(v[2][1])}</td><td>${fmtV(v[3][1])}</td><td>${fmtV(v.slice(4).reduce((a,x)=>a+x[1],0))}</td><td class="num"><b>${vp(p)}</b></td></tr>`}).join('')}</tbody></table>
    <h3 style="font-size:14px;margin:12px 0 4px">你的分數明細</h3>${vpHTML(m)}`;
   const review=`${UI.mode!='教學'&&G.aiStep?`<p class="newach">${G.aiStep>0?`你上手得很快！下一局 AI 強度提升為「${aiLvName(SAVE.ail)}」`:`下一局 AI 強度調整為「${aiLvName(SAVE.ail)}」`}</p>`:''}${na.length?`<p class="newach">新成就解鎖（${G.newAchMd||'隨機'}模式）：${na.map(k=>ACHN[k]).join('、')}</p>`:''}${(G.newRoles||[]).length?`<p class="newach newrole">🔓 新角色解鎖：${G.newRoles.map(k=>`<b>${GL[k][0]}</b>（${ROLE_WHY[k]}）`).join('、')}<br><small>之後隨機模式、選擇模式和 AI 都會出現這個角色</small></p>`:''}<p>你的行動：${AC.map((n,k)=>n+' '+m.hh.reduce((s,h)=>s+h[k],0)).join('，')}</p><p>指認 ${m.accN||0} 人，猜對 ${m.accOk||0} 人</p>${UI.mode!='教學'?readHTML(m):''}${artImg(m.goal,'gart')}<p>你的目標：${GL[m.goal][0]}——${GL[m.goal][1]}</p><p class="hint" style="margin-top:6px">如果你常直接攻擊風險星級最高的人，可能是在「照星級行動」；星級只是系統估計。</p>`;
   const ob={vp:vpTab,review,log:roundsHTML(G.rounds),ach:achHTML(UI.achm||G.newAchMd)}[ot];
-  a.innerHTML=`<div class="game"><div class="gh"><h1>黑箱協議</h1>${track}<span class="rd">最終結算</span>${fsBtn()}</div>
+  a.innerHTML=`<div class="game"><div class="gh"><h1>黑箱協議</h1>${track}<span class="rd">最終結算</span>${fsBtn()}${fxSwitch()}</div>
   <div class="over"><section class="panel scroll"><h2>排名</h2>${rankHTML(rk.map(p=>[p.n,p.sty,p.goal,gok(p)?1:0,vp(p),p.alive?1:0]))}</section>
   <section class="panel rpanel"><div class="rtabs">${[['vp','分數明細'],['review','賽後回顧'],['log','行動紀錄'],['ach','成就']].map(([k,n])=>`<button aria-pressed="${ot==k}" onclick="UI.otab='${k}';render()">${n}${k=='ach'&&na.length?'（+'+na.length+'）':''}</button>`).join('')}</div><div class="rview scroll">${ob}</div>
-  <div class="foot ofoot"><button class="ghost" onclick="go('guide')">看規則</button><button class="ghost" onclick="openRecords('hist','game')">歷史紀錄</button>${typeof fbOpen=='function'?'<button class="ghost" onclick="fbOpen()">給作者回饋</button>':''}<button class="primary" onclick="again()">再玩一局</button></div></section></div></div>${typeof fbHTML=='function'?fbHTML():''}`;return}
+  <div class="foot ofoot"><button class="ghost" onclick="go('guide')">看規則</button><button class="ghost" onclick="openRecords('hist','game')">歷史紀錄</button>${typeof fbOpen=='function'?'<button class="ghost" onclick="fbOpen()">給作者回饋</button>':''}<button class="primary" onclick="again()">再玩一局</button></div></section></div></div>${typeof fbHTML=='function'?fbHTML():''}${lbHTML()}${shareHTML()}`;return}
  tutCheck();if(G.phase!='act')UI.tab='act';
  const pd=G.pend,cancel=`<button class="ghost" onclick="G.pend=null;render()">取消</button>`;
  const targets=()=>al().filter(p=>p.i&&!(pd&&pd.k=='inc'&&p.i==pd.t)).map(p=>`<button onclick="tg(${p.i})">${p.n}</button>`).join('')+cancel;
@@ -911,23 +1171,23 @@ function _render(){const m=me(),a=document.getElementById('app');
  if(pd&&pd.k=='adv')pk=`<div class="choice"><p>投資報告：要誰的身分線索（★5，100% 正確）？（付 ${K.ADV_INTEL} 元給顧問）</p><div class="opts">${al().filter(q=>q.i).map(q=>`<button onclick="doAdv('intel',${q.i})">${q.n}</button>`).join('')}${cancel}</div></div>`;
  if(pd&&pd.k=='spy')pk=`<div class="choice"><p>竊聽誰？（看他本回合打算做的全部行動）</p><div class="opts">${al().filter(q=>q.i).map(q=>`<button onclick="G.pend=null;tcPlay(me(),'spy',${q.i});render()">${q.n}</button>`).join('')}${cancel}</div></div>`;
  if(pd&&pd.k==0)pk=`<div class="choice"><p>賺錢選單</p><div class="opts">${m.ban>0?'':'<button onclick="doCollect()">賺錢</button>'}<button onclick="doEscape()">死裡逃生：花 1 AP 得 ${K.TOUGH_ESC_VP} VP（整局一次）</button>${cancel}</div></div>`;
- if(pd&&pd.k==4)pk=`<div class="choice"><p>防禦選單</p><div class="opts">${m.ap>=1?`<button onclick="doDefend()">防禦自己：1 AP，防禦 +${K.DEFEND_BONUS}</button>`:''}${guardOK(m)?`<button onclick="doGuard()">守護 ${G.P[m.tgt].n}：不耗 AP，付 ${K.GUARD_COST} 元，他防禦 +${K.GUARD_PLUS}</button>`:''}${hideOK(m)?`<button onclick="doHide()">🌫 脫俗：不耗 AP，本回合打你的攻擊都會失敗，像被防住一樣（剩 ${K.HIDE_USES-(m.hideN||0)} 次，秘密發動）</button>`:''}${cancel}</div></div>`;
+ if(pd&&pd.k==4)pk=`<div class="choice"><p>防禦選單</p><div class="opts">${m.ap>=1?`<button onclick="doDefend()">防禦自己：1 AP，護盾 +${K.DEFEND_BONUS}（沒被攻擊會保留，最多 ${K.DEF_KEEP} 層）</button>`:''}${guardOK(m)?`<button onclick="doGuard()">守護 ${G.P[m.tgt].n}：不耗 AP，付 ${K.GUARD_COST} 元，他防禦 +${K.GUARD_PLUS}</button>`:''}${hideOK(m)?`<button onclick="doHide()">🌫 脫俗：不耗 AP，本回合打你的攻擊都會失敗，像被防住一樣（剩 ${K.HIDE_USES-(m.hideN||0)} 次，秘密發動）</button>`:''}${cancel}</div></div>`;
  if(pd&&pd.k=='gmb'&&pd.x==null){const all=Math.floor(m.res),mx=Math.min(all,8);pk=`<div class="choice"><p>賭博：押多少錢？</p><p class="hint">猜奇偶：猜中（1/2 機率）拿回 ${K.GAMBLE_WIN} 倍，猜錯<b>全部沒收</b>。</p><div class="opts">${[...Array(mx).keys()].map(i=>`<button onclick="G.pend.x=${i+1};render()">${i+1}</button>`).join('')}${all>mx?`<button onclick="G.pend.x=${all};render()">全押 ${all}</button>`:''}${cancel}</div></div>`}
  if(pd&&pd.k=='gmb'&&pd.x!=null)pk=`<div class="choice"><p>投入 ${pd.x} 元，系統會開出 1～10 的數字，猜：</p><div class="opts"><button onclick="doGamble(${pd.x},1)">奇數（拿回 ${Math.floor(pd.x*K.GAMBLE_WIN)} 或 0）</button><button onclick="doGamble(${pd.x},0)">偶數（拿回 ${Math.floor(pd.x*K.GAMBLE_WIN)} 或 0）</button>${cancel}</div></div>`;
  if(pd&&pd.k=='inc'&&pd.v==null&&pd.t!=null)pk=`<div class="choice"><p>挑撥：讓 ${G.P[pd.t].n} 對誰記仇？</p><div class="opts">${targets()}</div></div>`;
  if(pd&&pd.k==3&&pd.t!=null){const q=G.P[pd.t];const ta=m.ap>=1||merchFree(m);pk=`<div class="choice"><p>與 ${q.n} 交易${merchFree(m)?`<small>　行商：這次不耗 AP（剩 ${K.MERCH_FREE-m.mfree} 次）</small>`:''}</p><div class="opts">${ta?`<button onclick="G.pend={k:'clue',t:G.pend.t};render()">💰 買情報：他的身分線索（${cluePrice(3)}～${cluePrice(5)} 元）</button><button onclick="trade(1)">承諾：他付 1 元，你保證不攻擊他${trust(m)?'（不能拒絕）':''}</button>`:''}${stratOK(m)?[1,2].map(x=>`<button onclick="doScheme(${x},1)">謀略：他付 ${x}，你攻擊 +${x}</button><button onclick="doScheme(${x},0)">謀略：他付 ${x}，你防禦 +${x}</button>`).join(''):''}${ta&&m.goal=='manip'&&m.mt<K.FORCE_USES&&m.res>=3&&q.res>=2?`<button onclick="trade(2)">強制交易：付 3 換 5</button>`:''}${ta&&m.goal=='manip'&&m.inc<K.INCITE_USES?`<button onclick="trade(3)">挑撥</button>`:''}${ta&&m.role=='broker'&&m.suse<K.SMUGGLER_MAX&&m.hand.length>=3?`<button onclick="trade(4)">走私：3 張情報換 ${K.SMUGGLE_VP} VP</button>`:''}${cancel}</div></div>`}
- if(pd&&pd.k==5&&pd.t!=null){const t=pd.t,q=G.P[t],mx=Math.min(bcap(m),m.res),bt=G.prom.has('0_'+t);const hmv=pd.hm&&huntOK(m);pk=`<div class="choice"><p>攻擊 ${q.n}（生命 ${q.hp}）：花多少錢備戰？</p>${huntOK(m)?`<label class="chk"><input type="checkbox" ${hmv?'checked':''} onchange="G.pend.hm=this.checked;render()"> 使用「獵殺時刻」：這次攻擊 +${K.HUNT_MOMENT_PLUS}（整局一次，全場會收到通知）</label>`:''}<p class="hint">攻擊值 ≥ 他的防禦值就打中，扣他 1 生命。他的防禦值 = ${K.DEF_BASE}＋這回合防禦的次數。</p><div class="opts">${[...Array(mx+1).keys()].map(b=>`<button onclick="atk(${b})">備戰 +${b}（攻擊 ${K.ATK_BASE+b+(hmv?K.HUNT_MOMENT_PLUS:0)+m.sba}）</button>`).join('')}${cancel}</div>${bt?'<p class="note">你承諾過不攻擊他，這次攻擊會算背叛，信用會下降。</p>':''}</div>`}
+ if(pd&&pd.k==5&&pd.t!=null){const t=pd.t,q=G.P[t],mx=Math.min(bcap(m),m.res),bt=G.prom.has('0_'+t);const hmv=pd.hm&&huntOK(m);pk=`<div class="choice"><p>攻擊 ${q.n}（生命 ${q.hp}）：花多少錢備戰？</p>${huntOK(m)?`<label class="chk"><input type="checkbox" ${hmv?'checked':''} onchange="G.pend.hm=this.checked;render()"> 使用「獵殺時刻」：這次攻擊 +${K.HUNT_MOMENT_PLUS}（整局一次，秘密發動）</label>`:''}<p class="hint">攻擊值 ≥ 他的防禦值就打中，扣他 1 生命。他的防禦值 = ${K.DEF_BASE}＋這回合防禦的次數。</p><div class="opts">${[...Array(mx+1).keys()].map(b=>`<button onclick="atk(${b})">備戰 +${b}（攻擊 ${K.ATK_BASE+b+(hmv?K.HUNT_MOMENT_PLUS:0)+m.sba}）</button>`).join('')}${cancel}</div>${bt?'<p class="note">你承諾過不攻擊他，這次攻擊會算背叛，信用會下降。</p>':''}</div>`}
  if(pd&&pd.k=='sell')pk=pd.t==null?`<div class="choice"><p>這張情報賣給誰？（對方付 2 元，你得 ${K.BROKER_GAIN} 元）</p><div class="opts">${targets()}</div></div>`:'';
  const sellUI=m.role=='broker'&&m.alive&&!m.ruse&&m.buse<K.BROKER_MAX&&G.phase=='act'&&!pd&&G.intel.length?`<div class="extra"><small>情報販子賣出（不耗 AP，剩 ${K.BROKER_MAX-m.buse} 次）</small>${G.intel.slice(0,4).map((c,i)=>`<button onclick="sellStart(${i})">${c.t}（${iR(c)}）</button>`).join('')}</div>`:'';
  const allinUI=allinOK(m)?`<div class="btybox"><p><b>🎲 孤注一擲</b>　最後一回合・不耗 AP・整局一次<br><small>押上你的目標分（${GV.gamble}）：猜中 ×${K.ALLIN_X}、猜錯歸零，當場揭曉。${gok(m)?'你目前<b>已達成</b>目標。':'你目前<b>還沒達成</b>目標：沒達成的話，押了也是 0。'}</small></p><div class="opts"><button onclick="doAllIn()">孤注一擲！</button></div></div>`:'';
  const advUI=advBox(m);
  const btyUI=m.goal=='manip'&&m.alive&&G.phase=='act'?btyBox(m):'';
  const stratUI=G.deepMsg&&G.phase=='act'?`<div class="extra"><small>${me().tcU=='spy'?'👂 竊聽':'🔍 細緻觀察'}</small><p>${G.deepMsg}</p></div>`:'';
- const off=G.phase=='offers'?(trust(G.P[G.offers[0]])?`<div class="choice"><p>${G.P[G.offers[0]].n} 的信用很高（守約商人「信任」）：這份承諾不能拒絕。你付 1 元，他保證本回合不攻擊你。</p><div class="opts"><button onclick="offer(1)">知道了</button></div></div>`:`<div class="choice"><p>${G.P[G.offers[0]].n} 提議：你付 1 元，他保證本回合不攻擊你</p><div class="opts"><button onclick="offer(1)" ${m.res<1?'disabled':''}>接受</button><button class="ghost" onclick="offer(0)">拒絕</button></div></div>`)
-  :G.phase=='ioffers'?`<div class="choice"><p>情報販子 ${G.P[G.ioffers[0][0]].n} 想賣你一張情報（付 2 元）</p><p class="hint">${G.ioffers[0][1].t}（${iR(G.ioffers[0][1])}）　<span class="risk">${star(G.ioffers[0][1].s)}</span></p><div class="opts"><button onclick="ioffer(1)" ${m.res<2?'disabled':''}>購買</button><button class="ghost" onclick="ioffer(0)">不買</button></div></div>`:'';
+ const off=G.phase=='offers'?(trust(G.P[G.offers[0]])?`<div class="choice"><p>${G.P[G.offers[0]].n} 的信用 ≥${K.HONOR_TRUST}：這份承諾不能拒絕。你付 1 元，他保證本回合不攻擊你。</p><div class="opts"><button onclick="offer(1)">知道了</button></div></div>`:`<div class="choice"><p>${G.P[G.offers[0]].n} 提議：你付 1 元，他保證本回合不攻擊你</p><div class="opts"><button onclick="offer(1)" ${m.res<1?'disabled':''}>接受</button><button class="ghost" onclick="offer(0)">拒絕</button></div></div>`)
+  :G.phase=='ioffers'?`<div class="choice"><p>有一位匿名的情報販子想賣你一張情報（付 2 元）</p><p class="hint">${G.ioffers[0][1].t}（${iR(G.ioffers[0][1])}）　<span class="risk">${star(G.ioffers[0][1].s)}</span></p><div class="opts"><button onclick="ioffer(1)" ${m.res<2?'disabled':''}>購買</button><button class="ghost" onclick="ioffer(0)">不買</button></div></div>`:'';
  const k=m.role=='prophet'?2:1,lim=m.role=='prophet'?K.PROPHET_LAST:K.ROUNDS,canPred=G.r<=lim&&m.alive&&G.phase=='act',sp=G.selPred||[];
  const predUI=false?`<div class="pred${tutStep()&&tutStep().hi=='pred'?' hl':''}"><p>預測本回合誰會攻擊${k==2?'（最多 2 名）':''}<small>　猜中 +1 VP；他打你時你防禦 +1</small></p><div class="opts">${al().filter(p=>p.i).map(p=>`<button class="chip" aria-pressed="${sp.includes(p.i)}" onclick="togglePred(${p.i})">${p.n}</button>`).join('')}</div></div>`:'';
- const st=(l,v,mx,on)=>`<div${on?` class="vpc${tutWant('score')?' hl':''}" role="button" tabindex="0" onclick="${on}"`:''}><dt>${l}</dt><dd>${v}${mx?`<i style="--p:${Math.min(v,mx)/mx*100}%"></i>`:''}</dd></div>`;
+ const st=(l,v,mx,on)=>`<div data-st="${l}"${on?` class="vpc${tutWant('score')?' hl':''}" role="button" tabindex="0" onclick="${on}"`:''}><dt>${l}</dt><dd>${v}${mx?`<i style="--p:${Math.min(v,mx)/mx*100}%"></i>`:''}</dd></div>`;
  const fx=ACT_FX(m);const pips=[...Array(Math.max(m.ap,3)).keys()].map(i=>`<span class="${m.alive&&i<m.ap?'on':''}"></span>`).join('');
  const file=`<section class="panel file"><div class="fh"><h2>${ART[m.goal]?`<img class="rthumb" src="${ART[m.goal]}" alt="" onclick="UI.reveal=1;render()" title="看角色卡">`:''}${GL[m.goal][0]}</h2><span class="tag ${m.alive&&m.hp>1?'':'bad'}">${m.alive?(m.hp<=1?'危險':'存活'):'已淘汰'}</span></div>
   <p class="goal ${UI.goalOpen?'open':''}" onclick="UI.goalOpen=!UI.goalOpen;render()" title="點一下展開或收合">${UI.goalOpen?GL[m.goal][1]:gShort(m.goal)}${m.goal=='guard'?`（守護 ${NM[m.tgt]}）`:''}<small class="more">${UI.goalOpen?'收合':'完整說明'}</small></p><p class="prog">進度：${prog(m)}</p>${exposeHTML(m)}
@@ -937,17 +1197,17 @@ function _render(){const m=me(),a=document.getElementById('app');
   <div class="actbody">${accBox(m)}${allinUI}${btyUI}${m.goal=='hermit'&&hidOn(m)&&G.phase=='act'?'<p class="hint">🌫 本回合脫俗中：打你的攻擊都會失敗</p>':''}${advUI}${tcHTML(m)}${stratUI}${sellUI}${G.phase=='act'?pk:''}${off}${predUI}</div>
   <button class="primary endbtn${tutWant('end')?' hl':''}" ${G.phase!='act'||(tutStep()&&!tutWant('end')&&tutStep().need!='done')?'disabled':''} onclick="endTurn()">${m.alive?'結束回合':'觀戰：下一回合'}</button></section>`;
  const views={
-  players:`<p class="hint">風險星級是系統估計，不是預言</p><ul class="plist">${G.P.filter(p=>p.i).map(p=>`<li class="${p.alive?'':'out'}"><span class="badge">${p.n}</span><div class="pi"><b>${p.alive?`<span class="hp" aria-label="生命 ${p.hp}">${HEARTS(p)}</span>`:'已淘汰'}${p.an>=2?`　<em class="anom">行為異常（${p.an==3?'高':'中'}）</em>`:''}</b><small>${btyOn(p)?`<b class="bty">🎯 被懸賞</b> `:''}${dedText(p)}</small></div><span class="risk" aria-label="風險 ${p.risk} / 5">${p.alive?star(p.risk):'—'}</span></li>`).join('')}</ul>`,
+  players:`<p class="hint">風險星級是系統估計，不是預言</p><ul class="plist">${G.P.filter(p=>p.i).map(p=>`<li class="${p.alive?'':'out'}"><span class="badge">${p.n}</span><div class="pi"><b>${p.alive?`<span class="hp" aria-label="生命 ${p.hp}">${HEARTS(p)}</span>`:'已淘汰'}${p.an>=2?`　<em class="anom">行為異常（${p.an==3?'高':'中'}）</em>`:''}</b><small>${btyOn(p)?`<b class="bty">🎯 被懸賞</b> `:''}${p.alive&&p.def>0?`<b class="shld">🛡 護盾 ${p.def}</b> `:''}${dedText(p)}</small></div><span class="risk" aria-label="風險 ${p.risk} / 5">${p.alive?star(p.risk):'—'}</span></li>`).join('')}</ul>`,
   intel:`<p class="hint">持有 ${m.hand.length} 張身分線索；★5 100% 正確、★4 80%、★3 60%（可能是假的）。玩家分頁會幫你算出每個人的身分機率</p>${G.intel.length?`<ul class="intel" style="margin-top:6px">${G.intel.map(c=>`<li class="k${c.c}"><span>${c.t}<small class="ir">${iR(c)}</small></span><span class="risk">${star(c.s)}</span></li>`).join('')}</ul>`:'<p class="hint">還沒有情報。探索、交易或黑市都能取得。</p>'}`,
   log:`<ol class="logl">${G.log.map(x=>`<li>${x}</li>`).join('')}</ol>`,
-  rules:`<p class="win"><b>怎麼贏：</b>${K.ROUNDS} 回合後 VP 最高的人獲勝。完成隱藏目標（約 5～11 分）和活到最後（5 分）是主要來源。<button class="ghost" onclick="UI.score=1;render()">看我現在幾分</button></p><ul class="rules"><li>每回合 3 AP；攻擊 2 AP，其他行動 1 AP</li><li>每人 ${K.HP_MAX} 點生命，被打中扣 1，歸零淘汰（第 ${K.KILL_FROM} 回合起）</li><li>戰術卡：每回合開始抽 2 張選 1 張（手牌最多 ${TC_HAND} 張），每回合最多打 1 張、不耗 AP：${Object.values(TCARDS).map(c=>c.n).join('、')}</li><li>攻擊值 ${K.ATK_BASE}＋備戰（最多 +${K.BOOST_MAX}）；防禦值 ${K.DEF_BASE}＋防禦次數，防禦可以連按</li><li>打中時搶走對方 ${K.ATK_STEAL} 元</li><li>錢可以：賺錢 +2、買 100% 正確的情報、備戰、發動技能、打黑市卡；被打中會被搶 ${K.ATK_STEAL} 元；結算每 ${K.RES_PER_VP} 元 = 1 分（最多 ${K.MONEY_VP_CAP} 分，賭徒沒有上限）</li><li>結算：存活 5、每 ${K.RES_PER_VP} 元 1、每張情報 ${K.INFO_VP}、擊殺 ${K.KILL_VP}、目標、指認（最後一回合押錢猜身分）</li><li>情報＝身分線索，★ 越多越可信；買情報的價格會隨需求上漲</li><li><button class="ghost" onclick="go('guide');gtab('goals')">查看全部隱藏目標</button></li></ul>`};
+  rules:`${rulesViz()}<details class="rvmore"><summary>完整文字規則</summary><p class="win"><b>怎麼贏：</b>${K.ROUNDS} 回合後 VP 最高的人獲勝。完成隱藏目標（約 5～11 分）和活到最後（5 分）是主要來源。<button class="ghost" onclick="UI.score=1;render()">看我現在幾分</button></p><ul class="rules"><li>每回合 3 AP；攻擊 2 AP，其他行動 1 AP</li><li>每人 ${K.HP_MAX} 點生命，被打中扣 1，歸零淘汰（第 ${K.KILL_FROM} 回合起）</li><li>戰術卡：每回合開始抽 2 張選 1 張（手牌最多 ${TC_HAND} 張），每回合最多打 1 張、不耗 AP：${Object.values(TCARDS).map(c=>c.n).join('、')}</li><li>攻擊值 ${K.ATK_BASE}＋備戰（最多 +${K.BOOST_MAX}）；防禦值 ${K.DEF_BASE}＋防禦次數，防禦可以連按</li><li>打中時搶走對方 ${K.ATK_STEAL} 元</li><li>錢可以：賺錢 +2、買 100% 正確的情報、備戰、發動技能、打黑市卡；被打中會被搶 ${K.ATK_STEAL} 元；結算每 ${K.RES_PER_VP} 元 = 1 分（最多 ${K.MONEY_VP_CAP} 分，賭徒沒有上限）</li><li>結算：存活 5、每 ${K.RES_PER_VP} 元 1、每張情報 ${K.INFO_VP}、擊殺 ${K.KILL_VP}、目標、指認（最後一回合押錢猜身分）</li><li>情報＝身分線索，★ 越多越可信；買情報的價格會隨需求上漲</li><li><button class="ghost" onclick="go('guide');gtab('goals')">查看全部隱藏目標</button></li></ul></details>`};
  const RT=[['players','玩家'],['intel','情報'],['log','紀錄'],['rules','規則']];
- a.innerHTML=`<div class="game"><div class="gh"><h1>黑箱協議</h1>${track}<span class="rd">第 ${G.r} / ${K.ROUNDS} 回合</span>${G.report?`<button class="ghost fsb" onclick="UI.rep=1;render()" title="上一回合的戰報">📋<span class="t"> 戰報</span></button>`:''}${fsBtn()}</div>
-  <div class="ticker"><span class="ev" title="${evFull(G.r)}">${G.r==K.ROUNDS?'最後一回合｜':''}${evName(G.r)}</span>${G.hunt?'<span class="alert">🔥 有人準備發動獵殺時刻</span>':''}${btyAct().map(b=>`<span class="alert">🎯 ${G.P[b.t].n} 被懸賞（打中 +${K.BOUNTY_REWARD}，賞金剩 ${b.pot}，到第 ${b.until} 回合）</span>`).join('')}${G.warn?'<span class="alert">全體警示：有人錢 ≥12</span>':''}<span class="lt">${G.log[0]||''}</span></div>
+ a.innerHTML=`<div class="game"><div class="gh"><h1>黑箱協議</h1>${track}<span class="rd">第 ${G.r} / ${K.ROUNDS} 回合</span>${G.report?`<button class="ghost fsb" onclick="UI.rep=1;render()" title="上一回合的戰報">📋<span class="t"> 戰報</span></button>`:''}${fsBtn()}${fxSwitch()}</div>
+  <div class="ticker"><span class="ev" title="${evFull(G.r)}">${G.r==K.ROUNDS?'最後一回合｜':''}${evName(G.r)}</span>${G.gang&&G.gang.n&&G.phase=='act'?`<span class="alert gang">${Math.floor(aiLv())>=8?`☠ ${G.gang.n} 名 AI 結盟集火你`:'⚠ 有 AI 串通好要對付你'}</span>`:''}${btyAct().map(b=>`<span class="alert">🎯 ${G.P[b.t].n} 被懸賞（打中 +${K.BOUNTY_REWARD}，賞金剩 ${b.pot}，到第 ${b.until} 回合）</span>`).join('')}${G.warn?'<span class="alert">全體警示：有人錢 ≥12</span>':''}<span class="lt">${G.log[0]||''}</span></div>
   <div class="body"><div class="left ${UI.tab=='act'?'show':''}">${file}${act}</div>
   <div class="right ${UI.tab!='act'?'show':''}"><section class="panel rpanel"><div class="rtabs">${RT.map(([k,n])=>`<button aria-pressed="${UI.rtab==k}" onclick="setTab('${k}')">${n}</button>`).join('')}</div><div class="rview scroll">${views[UI.rtab]}</div></section></div></div>
   ${scoreHTML()}${revealHTML()}${moneyHTML()}${repHTML()}<nav class="mtabs">${[['act','行動']].concat(RT).map(([k,n])=>`<button aria-pressed="${UI.tab==k}" onclick="setTab('${k}')">${n}${k=='log'&&G.log.length?'':''}</button>`).join('')}</nav></div>`}
 init();
 
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}
 </script></body></html>
