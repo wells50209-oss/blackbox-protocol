@@ -1423,7 +1423,7 @@ function shareHTML(){const S=UI.share;if(!S)return'';const t=encodeURIComponent(
 
 /* ===== 每日挑戰排行榜（Google 試算表＋Apps Script 當免費後端）=====
    把 Apps Script 部署後的「網頁應用程式網址」貼在下面引號裡，排行榜就會開啟；留空時只記錄在自己的裝置。 */
-const LB_URL = '';
+const LB_URL = 'https://script.google.com/macros/s/AKfycbyE4vIPWW2Q6b3dJFoumFehUU_fNYQTk7CLfH8aeyrabKEeJ8RsYCpb-p63pAT8_55S/exec';
 const LB_MAX_SCORE = 160;   // 合理的最高每日分數（防止明顯作弊的分數）
 const lbOn=()=>!!LB_URL;
 function lbUid(){const S=SAVE;if(!S.uid){S.uid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);storeSave()}return S.uid}
